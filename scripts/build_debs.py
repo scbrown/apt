@@ -109,6 +109,13 @@ def extract_python(archive: bytes, tool: dict, root: pathlib.Path, version: str)
     module = tool["python_module"]
     if not re.fullmatch(r"[a-z][a-z0-9_]*", module):
         raise Refused("invalid Python module")
+    allowed_data = tool.get("python_data_files", [])
+    if (not isinstance(allowed_data, list) or any(
+            not isinstance(name, str) or
+            not re.fullmatch(re.escape(module) + r"/data/[a-z][a-z0-9_-]*\.shapes\.ttl", name)
+            for name in allowed_data) or len(set(allowed_data)) != len(allowed_data)):
+        raise Refused("invalid exact Python data allowlist")
+    data_hashes = {}
     files = {}
     prefix = None
     total = 0
@@ -129,14 +136,19 @@ def extract_python(archive: bytes, tool: dict, root: pathlib.Path, version: str)
                 continue
             if not member.isfile():
                 raise Refused("Python package contains a link or special file")
-            if relative.suffix not in {".py", ".json", ".md"}:
+            qualified_data = str(relative) in allowed_data
+            if relative.suffix not in {".py", ".json", ".md"} and not qualified_data:
                 raise Refused(f"unqualified Python package file: {relative}")
+            if qualified_data and member.mode & 0o111:
+                raise Refused(f"executable Python data file: {relative}")
             if relative in files:
                 raise Refused("duplicate Python package file")
             total += member.size
             if total > 16 * 1024 * 1024:
                 raise Refused("Python package exceeds 16 MiB")
             files[relative] = tar.extractfile(member).read()
+            if qualified_data:
+                data_hashes[str(relative)] = hashlib.sha256(files[relative]).hexdigest()
     with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
         metadata_path = str(pathlib.PurePosixPath(*prefix, "pyproject.toml")) if prefix is not None else ""
         metadata = [m for m in tar.getmembers() if m.name == metadata_path]
@@ -157,6 +169,11 @@ def extract_python(archive: bytes, tool: dict, root: pathlib.Path, version: str)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
         dest.chmod(0o644)
+    if data_hashes:
+        manifest = root / "usr/share/doc" / tool["package"] / "python-data-manifest.json"
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps({"sha256": data_hashes}, sort_keys=True, indent=2) + "\n")
+        manifest.chmod(0o644)
     bindir = root / "usr/bin"
     bindir.mkdir(parents=True, exist_ok=True)
     for name in tool["bins"]:

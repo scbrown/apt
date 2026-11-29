@@ -101,6 +101,55 @@ class PythonPackage(unittest.TestCase):
                     self.build(Path(tmp), out.getvalue())
                 self.assertEqual(list(Path(tmp).glob("*.deb")), [])
 
+    def test_exact_shape_data_bytes_modes_and_manifest(self):
+        names = TOOL["python_data_files"]
+        extra = [("release/" + name, b"shape bytes", tarfile.REGTYPE) for name in names]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            b.extract_python(archive(extra), TOOL, root, "0.1.6")
+            manifest = json.loads((root / "usr/share/doc/camayoc/python-data-manifest.json").read_text())
+            self.assertEqual(manifest["sha256"], {
+                name: hashlib.sha256(b"shape bytes").hexdigest() for name in names})
+            for name in names:
+                path = root / "usr/lib/python3/dist-packages" / name
+                self.assertEqual(path.read_bytes(), b"shape bytes")
+                self.assertEqual(path.stat().st_mode & 0o777, 0o644)
+
+    def test_data_allowlist_does_not_admit_other_paths_or_tools(self):
+        for name in ("camayoc_cli/elsewhere/home.shapes.ttl",
+                     "camayoc_cli/data/unreviewed.shapes.ttl",
+                     "camayoc_cli/data/home.shapes.ttl/../escape.ttl",
+                     "camayoc_cli/data/runner.sh"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                with self.assertRaises(b.Refused):
+                    b.extract_python(archive([("release/" + name, b"x", tarfile.REGTYPE)]),
+                                     TOOL, Path(tmp), "0.1.6")
+        tool = dict(TOOL)
+        tool.pop("python_data_files")
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(b.Refused):
+            b.extract_python(archive([("release/camayoc_cli/data/home.shapes.ttl",
+                                      b"x", tarfile.REGTYPE)]), tool, Path(tmp), "0.1.6")
+
+    def test_invalid_allowlist_refuses(self):
+        for entries in ("*.ttl", ["../escape.ttl"], ["other/data/home.shapes.ttl"],
+                        ["camayoc_cli/data/*.ttl"], [42],
+                        ["camayoc_cli/data/home.shapes.ttl"] * 2):
+            with self.subTest(entries=entries), tempfile.TemporaryDirectory() as tmp:
+                with self.assertRaises(b.Refused):
+                    b.extract_python(archive(), dict(TOOL, python_data_files=entries),
+                                     Path(tmp), "0.1.6")
+
+    def test_executable_allowlisted_data_still_refuses(self):
+        data = archive([("release/camayoc_cli/data/home.shapes.ttl", b"x", tarfile.REGTYPE)])
+        out = io.BytesIO()
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as source, tarfile.open(fileobj=out, mode="w:gz") as target:
+            for member in source:
+                if member.name.endswith("home.shapes.ttl"):
+                    member.mode = 0o755
+                target.addfile(member, source.extractfile(member))
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(b.Refused):
+            b.extract_python(out.getvalue(), TOOL, Path(tmp), "0.1.6")
+
     def test_unknown_kind_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(TOOL, {"kind": "unknown"}):
             with self.assertRaises(b.Refused):
