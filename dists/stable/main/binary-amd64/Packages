@@ -189,21 +189,6 @@ MD5sum: 8117751d1140ffd03ff56ecee272ef16
 SHA256: 4f3f823c0a0f8f00c49d1abce7c4b0ab08f1bc3159aeb5e26582149dd18e71bf
 
 Package: desire-path
-Version: 0.12.0-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/desire-path
-Section: utils
-Priority: optional
-Description: Desire Path: learn the paths agents actually take
- Repackaged from the checksum-verified v0.12.0 release archive.
- Upstream archive sha256: 1bad12757d8f96373a022aeb6b4ad46279f397069a213a1af9bf34103cfcfde2
-Filename: pool/stable/desire-path/desire-path_0.12.0-1_amd64.deb
-Size: 4087676
-MD5sum: f964b2b9b2c099c56b83df4ffac5504e
-SHA256: 3dca1b1dda4df2c969e88519e8bf90cef78705e136529b08902673a4e90ac171
-
-Package: desire-path
 Version: 0.12.1-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -247,6 +232,21 @@ Filename: pool/stable/desire-path/desire-path_0.12.3-1_amd64.deb
 Size: 4087796
 MD5sum: 51d550768df644779b7baf16282c9fa0
 SHA256: 3ba80d8092774dbea0c5d6d8968464e0192d1c3d759d3ab4052ebe0c55a04ce7
+
+Package: desire-path
+Version: 0.13.0-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/desire-path
+Section: utils
+Priority: optional
+Description: Desire Path: learn the paths agents actually take
+ Repackaged from the checksum-verified v0.13.0 release archive.
+ Upstream archive sha256: 61ed0443613c16444b997b7795c0f668ae8fe33dd43d9c724fe5848f55398d46
+Filename: pool/stable/desire-path/desire-path_0.13.0-1_amd64.deb
+Size: 4093148
+MD5sum: 11140b797ecb2389c1bea20ca6e13e8e
+SHA256: 3b2f1d60d6f8a19ed173e408d19e74f6ca2277449e10b6f4f82cf458ec3ddfe2
 
 Package: quipu
 Version: 0.19.3-2
@@ -417,22 +417,6 @@ MD5sum: e870f94da15ec324919dd46b8cfd2718
 SHA256: e89685e20f136211e939f454135cfe4b4f1834ff4bade4595343a6659ccddd36
 
 Package: yupana
-Version: 0.19.5-2
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/yupana
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Yupana: live structural code intelligence
- Repackaged from the checksum-verified v0.19.5 release archive.
- Upstream archive sha256: 8636e6ccaaf86ab8e334c577787a5e40fccdd1a4fe2957e15cbabf00af500436
-Filename: pool/stable/yupana/yupana_0.19.5-2_amd64.deb
-Size: 6267692
-MD5sum: 95fa726e86af1758622683c98bc88dec
-SHA256: c66a9b4bd34d4bd347acfea8ca29755f94491c74130230b36ca6aca2bd906993
-
-Package: yupana
 Version: 0.20.0-2
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -479,3 +463,19 @@ Filename: pool/stable/yupana/yupana_0.21.0-2_amd64.deb
 Size: 6309768
 MD5sum: a516f02c625f0f6096579707e5f52ec4
 SHA256: 8b3270c426acc6b8c6186c345ca25af942112e45f8f103e74c8a0accbfff49e1
+
+Package: yupana
+Version: 0.22.0-2
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/yupana
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Yupana: live structural code intelligence
+ Repackaged from the checksum-verified v0.22.0 release archive.
+ Upstream archive sha256: 242afeceea3d58d6c0c8cbc32baabd1ca8b81882c6f9f57b835c12b19c2c263c
+Filename: pool/stable/yupana/yupana_0.22.0-2_amd64.deb
+Size: 6338112
+MD5sum: 5c914eaed2731b1582afdc05092446f7
+SHA256: ca290feeb5ccb62fe9e33602246b18e54cac4539294feb23ae9b0172a8984dbe
