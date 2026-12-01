@@ -1,0 +1,10 @@
+{
+  "architecture": "amd64",
+  "archive_sha256": "5036f8b4f889bab8088ccf71e55949031cb53374520d15843bb8473808b074b9",
+  "commit": "512760735706da00e9a2e5eeae701e74d4242291",
+  "deb_sha256": "cebbeaf7b42b387ec0d0acea31571dab132ec8c1c8a948931b15f91fabbf4e34",
+  "package": "seeds",
+  "repository": "intigraph/seeds",
+  "tag": "seeds-ai-v0.31.18",
+  "version": "0.31.18-1"
+}
