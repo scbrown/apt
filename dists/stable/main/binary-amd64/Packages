@@ -417,22 +417,6 @@ MD5sum: e870f94da15ec324919dd46b8cfd2718
 SHA256: e89685e20f136211e939f454135cfe4b4f1834ff4bade4595343a6659ccddd36
 
 Package: yupana
-Version: 0.20.1-2
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/yupana
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Yupana: live structural code intelligence
- Repackaged from the checksum-verified v0.20.1 release archive.
- Upstream archive sha256: 1fff63229523245b24f7fafe9826cf7b3c3380054a154f80968c8f07b485b8f1
-Filename: pool/stable/yupana/yupana_0.20.1-2_amd64.deb
-Size: 6284280
-MD5sum: e8ed805995c6c7638af75ab39bab5508
-SHA256: 8425641fc6e88bdb1c71f1cc81c3e769d95c2595d7e5ccf76241895a91b41ac3
-
-Package: yupana
 Version: 0.21.0-2
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -479,3 +463,19 @@ Filename: pool/stable/yupana/yupana_0.23.0-2_amd64.deb
 Size: 6343192
 MD5sum: 3449e15a2b7656219301c2940027e097
 SHA256: 07a2b69f05dfe12d0fdd5722ec92862a24fa28b1c47e1a50379a5bcc431d5ed7
+
+Package: yupana
+Version: 0.24.0-2
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/yupana
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Yupana: live structural code intelligence
+ Repackaged from the checksum-verified v0.24.0 release archive.
+ Upstream archive sha256: abe64b79f4fa95c0786d2a0a477c64c1f70256c1ee88a98e4d062e05691ee150
+Filename: pool/stable/yupana/yupana_0.24.0-2_amd64.deb
+Size: 6363052
+MD5sum: 12565eb90114ca050ce0d94fd7ac1333
+SHA256: bc2d3f85d42a9ea3dbe09ba015075f3f3c54b116e600412e76b8b01442f11774
