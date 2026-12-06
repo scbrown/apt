@@ -281,7 +281,7 @@ MD5sum: 42d99fde533eb6629301e1cf84eb8170
 SHA256: 0c6a397847c30394d7d421e7342c4ebf5cf3c7a38ff073b5dd0daa019a8fd301
 
 Package: quipu
-Version: 0.19.8-2
+Version: 0.19.13-2
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
 Homepage: https://github.com/scbrown/quipu
@@ -289,12 +289,12 @@ Section: utils
 Priority: optional
 Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 4.1.1)
 Description: Quipu: a governed temporal knowledge graph
- Repackaged from the checksum-verified quipu-ai-v0.19.8 release archive.
- Upstream archive sha256: 739182956831ae187873a3d04a37725b549d08cba312e6a47df8315cee1d9f7d
-Filename: pool/stable/quipu/quipu_0.19.8-2_amd64.deb
-Size: 23788608
-MD5sum: d24d7917dcd33c214fa22d1c4aa35d63
-SHA256: 6ca411a19426942a05a5946401bca3370b5206ac0764bc2ba77a33ab854fe0ba
+ Repackaged from the checksum-verified quipu-ai-v0.19.13 release archive.
+ Upstream archive sha256: 7107b98768db8c09bb22493ede96935d330dba05b8b18ee17af591da33c8cf4b
+Filename: pool/stable/quipu/quipu_0.19.13-2_amd64.deb
+Size: 24797160
+MD5sum: bd553d8fe7ae0cca585aca674c06b456
+SHA256: f5d14fbb8531154a6b3d3b5bb52d92d04eee44aeb47c69b3dd20b79b6f9e8099
 
 Package: quipu
 Version: 0.19.9-2
@@ -417,22 +417,6 @@ MD5sum: e870f94da15ec324919dd46b8cfd2718
 SHA256: e89685e20f136211e939f454135cfe4b4f1834ff4bade4595343a6659ccddd36
 
 Package: yupana
-Version: 0.24.0-2
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/yupana
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Yupana: live structural code intelligence
- Repackaged from the checksum-verified v0.24.0 release archive.
- Upstream archive sha256: abe64b79f4fa95c0786d2a0a477c64c1f70256c1ee88a98e4d062e05691ee150
-Filename: pool/stable/yupana/yupana_0.24.0-2_amd64.deb
-Size: 6363052
-MD5sum: 12565eb90114ca050ce0d94fd7ac1333
-SHA256: bc2d3f85d42a9ea3dbe09ba015075f3f3c54b116e600412e76b8b01442f11774
-
-Package: yupana
 Version: 0.24.1-2
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -479,3 +463,19 @@ Filename: pool/stable/yupana/yupana_0.24.3-2_amd64.deb
 Size: 6416480
 MD5sum: c3fb5ca9f9626e560fd536363d4c5d1e
 SHA256: 1b82cdb1528f93b87e74dd745cae3ffb146ce4bc67ac14d2cbeae5a788382f73
+
+Package: yupana
+Version: 0.24.4-2
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/yupana
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Yupana: live structural code intelligence
+ Repackaged from the checksum-verified v0.24.4 release archive.
+ Upstream archive sha256: 0ebf60af55f7d942ae3c858ea149a0c39190f54c34b378a822324b78d581560e
+Filename: pool/stable/yupana/yupana_0.24.4-2_amd64.deb
+Size: 6419056
+MD5sum: 11fd170fbb71deb2658604caca118388
+SHA256: 038b058bfab0e935aeecdf1c752d6b299871ff8f8577b8d61aaad89617d54b37
