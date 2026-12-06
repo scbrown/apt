@@ -1,20 +1,4 @@
 Package: bobbin
-Version: 0.37.2-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/bobbin
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Bobbin: semantic code and knowledge search
- Repackaged from the checksum-verified v0.37.2 release archive.
- Upstream archive sha256: 8581da3a085715281cf8c14038bac958f99a0026519a5a21893e9e510bd471db
-Filename: pool/stable/bobbin/bobbin_0.37.2-1_amd64.deb
-Size: 30131268
-MD5sum: 4efc1b7ab61feb02c6234fe75b269f58
-SHA256: 3bc4435a8959cacab224487737bb3fc70f9aa2f995f213d5897eda1a4bad46b2
-
-Package: bobbin
 Version: 0.37.3-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -61,6 +45,22 @@ Filename: pool/stable/bobbin/bobbin_0.38.1-1_amd64.deb
 Size: 30148336
 MD5sum: 43682f0dfd33abfb242bd2346534a4a3
 SHA256: ce26d326be9ca2707f45c8c446350de8dad443d54e630ae0a312674aaa556d72
+
+Package: bobbin
+Version: 0.38.2-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/bobbin
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Bobbin: semantic code and knowledge search
+ Repackaged from the checksum-verified v0.38.2 release archive.
+ Upstream archive sha256: 543b55082372c6435917dbbb30000238b324da1ee36ec5deb8c8c56ec1b0964b
+Filename: pool/stable/bobbin/bobbin_0.38.2-1_amd64.deb
+Size: 30189404
+MD5sum: 4bbcf41d6b45b04ca864ba497d5f5940
+SHA256: b84b0eef21ad62ae9bccd7c17d5fb4d0d8371e40ee19295e5365b6c7447601c7
 
 Package: caboodle
 Version: 0.3.4-1
