@@ -131,6 +131,7 @@
     "description": "Camayoc: typed agent memory over Quipu",
     "debian_revision": "1",
     "python_data_files": [
+      "camayoc_cli/data/brief.shapes.ttl",
       "camayoc_cli/data/home.shapes.ttl",
       "camayoc_cli/data/job.shapes.ttl"
     ]
