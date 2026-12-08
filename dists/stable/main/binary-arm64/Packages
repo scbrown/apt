@@ -111,7 +111,7 @@ MD5sum: 555add9f4a61122844479fd57e384d78
 SHA256: 3a2dd95a8935d874322e28a71e0df92fc51ca7eb61f3b6a184a9d737b1ea03d3
 
 Package: camayoc
-Version: 0.1.9-1
+Version: 0.1.13-1
 Architecture: arm64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
 Homepage: https://github.com/intigraph/camayoc
@@ -119,12 +119,12 @@ Section: utils
 Priority: optional
 Depends: python3 (>= 3.10)
 Description: Camayoc: typed agent memory over Quipu
- Repackaged from the checksum-verified v0.1.9 release archive.
- Upstream archive sha256: 8a03fc54644fbf5c5baf50f47016a73f92d8639ba85f3af5f64bc473e5e1f8cb
-Filename: pool/stable/camayoc/camayoc_0.1.9-1_arm64.deb
-Size: 56852
-MD5sum: 050d4d6b4708d6f1da5c6b9856c08478
-SHA256: 886c14e69116ca4494b1dfe2a4487f56ddb55687e6bd4f6d710d061926e67961
+ Repackaged from the checksum-verified v0.1.13 release archive.
+ Upstream archive sha256: ac0560f1c668e86082fb5608da81d53db56679fd57c712098c6e5608a0969ffd
+Filename: pool/stable/camayoc/camayoc_0.1.13-1_arm64.deb
+Size: 119132
+MD5sum: b0882387b6160974c0757ce6c25e482e
+SHA256: e91ebefce0ee94ed1a3d6b2041bfa6c614be9accc4a642ee7d6b7eccddc96801
 
 Package: desire-path
 Version: 0.12.3-1
@@ -235,7 +235,7 @@ MD5sum: 3deccdec23a532da42895774ead202c9
 SHA256: 103c84a63803c498f7a17ef01c934f7b4e2fc1a64e1ceb7311905a4547c2c69d
 
 Package: quipu
-Version: 0.19.9-2
+Version: 0.19.15-2
 Architecture: arm64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
 Homepage: https://github.com/scbrown/quipu
@@ -243,9 +243,9 @@ Section: utils
 Priority: optional
 Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 4.1.1)
 Description: Quipu: a governed temporal knowledge graph
- Repackaged from the checksum-verified quipu-ai-v0.19.9 release archive.
- Upstream archive sha256: 1d1e6e1355893bbe97f24fbf1049ae0bc95f4f3921883096dca40eb78032609b
-Filename: pool/stable/quipu/quipu_0.19.9-2_arm64.deb
-Size: 21267384
-MD5sum: 38e71f5828397f06750ccf8b31f78ae3
-SHA256: 9e6010d58a6fadf08f4ac38e810cc5df113a4dbe8d5b607e3283a1e1727e29a1
+ Repackaged from the checksum-verified quipu-ai-v0.19.15 release archive.
+ Upstream archive sha256: 102506ffef28abf97a307ead3d3c2d031f94ccd7a176b123800c0f71da9c1b5c
+Filename: pool/stable/quipu/quipu_0.19.15-2_arm64.deb
+Size: 22141392
+MD5sum: 57e2ce32c6b578522f9da226a085a80c
+SHA256: 8565974cb4a3ad64bdc6e41fd00243cfc87987ca880389e5cd314f0cf8554c23
