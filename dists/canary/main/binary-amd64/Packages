@@ -63,22 +63,6 @@ MD5sum: d6053b99cd7cfe4a080a527e1062911b
 SHA256: 99cfbc1fc14aecd34d821e4b77dd4b9a2eadf68515cf6ad417a42519b3179744
 
 Package: seeds
-Version: 0.36.2-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/intigraph/seeds
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Seeds: a work-item board on a Quipu knowledge graph
- Repackaged from the checksum-verified seeds-ai-v0.36.2 release archive.
- Upstream archive sha256: 4be32eccc158faf63d718b72ce108ebad7024093c3a617de4ac23bdbbd359bfb
-Filename: pool/canary/seeds/seeds_0.36.2-1_amd64.deb
-Size: 8632676
-MD5sum: 07e87b3b5a81f9a57c5814b1463e8738
-SHA256: 12d8b895b8f172664dcf5f869a71c224fb4f8b18195be58add012f71719b600d
-
-Package: seeds
 Version: 0.37.0-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -125,3 +109,19 @@ Filename: pool/canary/seeds/seeds_0.38.0-1_amd64.deb
 Size: 9188084
 MD5sum: c8036ca5c512e7cdfcd88b792dfb72c1
 SHA256: 15fdb4c29bfb75a3acd56c2ab99366a811f3b3076356d8a21ce90ede39d38c1e
+
+Package: seeds
+Version: 0.38.1-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/intigraph/seeds
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Seeds: a work-item board on a Quipu knowledge graph
+ Repackaged from the checksum-verified seeds-ai-v0.38.1 release archive.
+ Upstream archive sha256: 05ebd0594d023cc0521c84359cc0637df8073b1bfed69c031877e60dcbf90b4a
+Filename: pool/canary/seeds/seeds_0.38.1-1_amd64.deb
+Size: 9187676
+MD5sum: 683934d896b062ba9b719def6a14e659
+SHA256: 701b87cb54e74b486ccd5a3780564357ece1978186fa9685e4426ba60362b3ed
