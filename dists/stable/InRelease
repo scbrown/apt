@@ -5,20 +5,20 @@ Origin: scbrown
 Label: scbrown stack
 Suite: stable
 Codename: stable
-Date: Thu, 10 Dec 2026 01:45:38 GMT
-Valid-Until: Sun, 20 Dec 2026 01:45:38 GMT
+Date: Thu, 10 Dec 2026 08:34:38 GMT
+Valid-Until: Sun, 20 Dec 2026 08:34:38 GMT
 Architectures: amd64 arm64
 Components: main
 Description: Quipu tool stack, repackaged from checksum-verified releases
 SHA256:
- 503ddae508174130f40bc0ff0fc09ca70db4ec9d0b9e578fd28841ff186150a7            19016 main/binary-amd64/Packages
- b9409376366b5be803823d25bc4e8fa12af39ca4a201bc156f47c0c08c5ee137             4459 main/binary-amd64/Packages.gz
- 009bd915c33689beac19114b931dd622bcf5b99174be055ff0ce60122b55d666            10085 main/binary-arm64/Packages
- 11a79866cb05f234471d18623baadc117193e601ef9ad87fe373ed4bbbe5369c             2514 main/binary-arm64/Packages.gz
+ c5dc5303303fa44b7148895a8bc2cdad4896bca4deccd4856ba16b6bfcb3d5a5            19016 main/binary-amd64/Packages
+ 77ce5084f09e8932c6d94caa954086c949965b843f2c1a7541a8f5cb2c2488b2             4463 main/binary-amd64/Packages.gz
+ 793cf47b2aa3efdcfe33bf73098ddaf28143e468d7ddd155b103b116a9d5647e            10085 main/binary-arm64/Packages
+ 82ca1d335bf95a356d50644c5266e60d234ddf53bd2850ce6b3c93130c8fdc64             2522 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSrViXFYS9kO/dkZN8NyZkkmU7JWQUCaxoEQgAKCRANyZkkmU7J
-WR/NAQDJtvn11t/Xl9bOM5uTpC3lneQ+eaPLSmn4mKs2VpRPGwEAszcNmSNpW0yB
-fwLmqWyb7YULASCV9YkhS1Dq1JMUtwg=
-=idi4
+iHUEARYKAB0WIQSrViXFYS9kO/dkZN8NyZkkmU7JWQUCaxpkHgAKCRANyZkkmU7J
+WRMxAP97OWohPvXI1IJsrkryWFWHKNnlI6fNbenN9PeYlmU7FQD+J2Y8xfs7rvwS
+tD0UYH2dmjnM+KPyCX5+y8iUEpFehgM=
+=r/Jr
 -----END PGP SIGNATURE-----

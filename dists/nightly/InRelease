@@ -5,8 +5,8 @@ Origin: scbrown
 Label: scbrown stack
 Suite: nightly
 Codename: nightly
-Date: Thu, 03 Dec 2026 04:46:20 GMT
-Valid-Until: Sun, 13 Dec 2026 04:46:20 GMT
+Date: Thu, 10 Dec 2026 08:34:38 GMT
+Valid-Until: Sun, 20 Dec 2026 08:34:38 GMT
 Architectures: amd64 arm64
 Components: main
 Description: Quipu tool stack, repackaged from checksum-verified releases
@@ -17,8 +17,8 @@ SHA256:
  9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64               20 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSrViXFYS9kO/dkZN8NyZkkmU7JWQUCaxD0HAAKCRANyZkkmU7J
-WQJRAQC3mVMaltqIzDEPfT9TH47lHFchx85Pn13zDZFyYwFEfgD/QkvjPetWtLU7
-3DJkzIj/d2rvPf7zFJWl/FURDc6AOgI=
-=kO8u
+iHUEARYKAB0WIQSrViXFYS9kO/dkZN8NyZkkmU7JWQUCaxpkHgAKCRANyZkkmU7J
+WRQ6AP9e+zyH5+oifCcmia13b4eMvhkJBNznUwLJQCRVgBBPGwD/dfB1gHWmIqMG
+3U4kr4pfqQoXpROhnmQ3HVWNfKsVnQs=
+=s6t4
 -----END PGP SIGNATURE-----
