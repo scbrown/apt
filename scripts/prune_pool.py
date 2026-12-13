@@ -74,8 +74,8 @@ def main() -> int:
     args = parser.parse_args()
     policy = json.loads(args.retention.read_text())
     keep = int(policy["keep"])
-    if keep < 2:
-        raise SystemExit("REFUSED keep < 2 leaves no rollback version")
+    if keep < 3:
+        raise SystemExit("REFUSED keep < 3: retention keeps at least the last three released versions")
     protect = {k: [p["version"] for p in v] for k, v in policy.get("protect", {}).items()}
     removals, kept, missing = plan(args.root, keep, protect)
     for pin in missing:
