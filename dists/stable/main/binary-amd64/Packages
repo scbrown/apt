@@ -1,20 +1,4 @@
 Package: bobbin
-Version: 0.37.3-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/bobbin
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Bobbin: semantic code and knowledge search
- Repackaged from the checksum-verified v0.37.3 release archive.
- Upstream archive sha256: ca682932e17528ff64ef00d79b60f942d685b7ccb7efbbf20802f7c1f0955307
-Filename: pool/stable/bobbin/bobbin_0.37.3-1_amd64.deb
-Size: 30130100
-MD5sum: fe81570fa413c433a330e72883256e69
-SHA256: bcc129ef4d9d07ea16da1933366df6bc241d106c11bcb9567097c3724bf19a1d
-
-Package: bobbin
 Version: 0.38.0-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -61,6 +45,22 @@ Filename: pool/stable/bobbin/bobbin_0.38.2-1_amd64.deb
 Size: 30189404
 MD5sum: 4bbcf41d6b45b04ca864ba497d5f5940
 SHA256: b84b0eef21ad62ae9bccd7c17d5fb4d0d8371e40ee19295e5365b6c7447601c7
+
+Package: bobbin
+Version: 0.38.3-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/bobbin
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Bobbin: semantic code and knowledge search
+ Repackaged from the checksum-verified v0.38.3 release archive.
+ Upstream archive sha256: cbf8e803b1134bbac92ba5e854bf9fca4682c0541ce56257025dfdd43d0734bd
+Filename: pool/stable/bobbin/bobbin_0.38.3-1_amd64.deb
+Size: 30182844
+MD5sum: ee37220d3090909a4cf4a5fecab01f16
+SHA256: 3311a857df47cddaf4c5de802e4fba45bd821e3dd34112f8105eb1c78aef9364
 
 Package: caboodle
 Version: 0.3.4-1
@@ -189,21 +189,6 @@ MD5sum: b3503f5e43ea7d420c18a021de66c9e8
 SHA256: a89f186cb8d2b464ba4ee220405e5b77e4e01f770149a6ab638a0a206e68e608
 
 Package: desire-path
-Version: 0.14.0-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/desire-path
-Section: utils
-Priority: optional
-Description: Desire Path: learn the paths agents actually take
- Repackaged from the checksum-verified v0.14.0 release archive.
- Upstream archive sha256: 7a50f28de9dd929111c7485b3ce98f85c955d5d073420154c59bff64ceec8c4c
-Filename: pool/stable/desire-path/desire-path_0.14.0-1_amd64.deb
-Size: 4106504
-MD5sum: d1abd6a75d9d1d27f380936bbb9c8e7a
-SHA256: 76ccd7423aec09f1c2584dd60cad8c1bcf23ecfd13d59ca090bbcae1ff2c8b3a
-
-Package: desire-path
 Version: 0.14.1-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -247,6 +232,21 @@ Filename: pool/stable/desire-path/desire-path_0.14.3-1_amd64.deb
 Size: 4110440
 MD5sum: ed40fe298d2ec3c9b59c825356970f06
 SHA256: 7bde3a2092d05e75714db0fd7f505fd63157f5707a7565687aa3484ab964bc2b
+
+Package: desire-path
+Version: 0.14.4-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/desire-path
+Section: utils
+Priority: optional
+Description: Desire Path: learn the paths agents actually take
+ Repackaged from the checksum-verified v0.14.4 release archive.
+ Upstream archive sha256: 88897f9ac4e6e993f3f25af5bb7ce8b2df1ea6acddbc271449c7b49843a789c6
+Filename: pool/stable/desire-path/desire-path_0.14.4-1_amd64.deb
+Size: 4113388
+MD5sum: 5b20e169b78175b959837289f9e62b9d
+SHA256: c17c1ed71180b0c11df7f4a2bc5763025810cdb446ad05216f79b28e6988c68a
 
 Package: quipu
 Version: 0.19.20-2
