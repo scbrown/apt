@@ -46,6 +46,14 @@ jobs:
             [ "$rc" = 0 ] || status=1
           done
           echo "BUILD_STATUS=$status" >> "$GITHUB_ENV"
+      - name: Restore pruned rollback pins
+        # retention.json pins with `restore_from`: the exact bytes that commit's
+        # signed index listed (key.gpg signature -> Release -> Packages -> .deb).
+        # A refusal does not stop publishing; the last step fails the run.
+        run: |
+          rc=0
+          python3 scripts/restore_pool.py --root site --retention retention.json || rc=$?
+          echo "RESTORE_STATUS=$rc" >> "$GITHUB_ENV"
       - name: Bound the served pool
         # GitHub Pages refuses a site over 1 GB (aegis-g68w.19). Keep the newest
         # versions plus declared rollback targets; removed bytes stay in history.
@@ -109,3 +117,8 @@ jobs:
         # Only the exact pending-seeds state is a warning (scripts/publish_gate.py);
         # any other refusal, UNKNOWN or unreadable result still fails the run.
         run: python3 scripts/publish_gate.py --gate-dir "$GATE_DIR" --policy canary/policy.json --receipts canary/receipts
+      - name: Fail on a refused rollback restore
+        if: env.RESTORE_STATUS != '0'
+        run: |
+          echo "REFUSED: a protected rollback package could not be restored (see 'Restore pruned rollback pins')"
+          exit 1
