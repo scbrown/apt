@@ -187,22 +187,6 @@ MD5sum: 5cc13c1b713310ed32f091cbc63f99fc
 SHA256: c50cc3a006ad99454940b401ade40a973a0df990ab6cfcc8942b2519b5b4aaf8
 
 Package: quipu
-Version: 0.19.21-2
-Architecture: arm64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/quipu
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 4.1.1)
-Description: Quipu: a governed temporal knowledge graph
- Repackaged from the checksum-verified quipu-ai-v0.19.21 release archive.
- Upstream archive sha256: 7fcc12c243fc96b80f66c4d96be784271e10b57f2af90c966c808f99142488bf
-Filename: pool/stable/quipu/quipu_0.19.21-2_arm64.deb
-Size: 22250868
-MD5sum: c039a1d3d0b7a7dfa247f5c19e8210d1
-SHA256: a1a44cba43483e3d2a3696a44baef6123325e7c589532c4d99c281519a9bbfc9
-
-Package: quipu
 Version: 0.19.22-2
 Architecture: arm64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -249,3 +233,19 @@ Filename: pool/stable/quipu/quipu_0.19.24-2_arm64.deb
 Size: 22451412
 MD5sum: e7edcf5d54b0e7647e5205175d026513
 SHA256: 5bed74b8504fac9e47a6b20467873061bbf1737de0d64d0fcf034c53dea6ca41
+
+Package: quipu
+Version: 0.19.25-2
+Architecture: arm64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/quipu
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 4.1.1)
+Description: Quipu: a governed temporal knowledge graph
+ Repackaged from the checksum-verified quipu-ai-v0.19.25 release archive.
+ Upstream archive sha256: e7b15abfce2a9fe90a2d11b09f4b0023e29af539f390f64c7bcaf205a2d9ccc9
+Filename: pool/stable/quipu/quipu_0.19.25-2_arm64.deb
+Size: 22403312
+MD5sum: b81de3c435ffbe10f6ea6355c71390eb
+SHA256: 0171b9e63c24c4159e17485bbd1c40765e20ee9d9ef36ec457f91ff7fd8df250
