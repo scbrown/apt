@@ -2,8 +2,8 @@ Origin: scbrown
 Label: scbrown stack
 Suite: nightly
 Codename: nightly
-Date: Thu, 10 Dec 2026 08:34:38 GMT
-Valid-Until: Sun, 20 Dec 2026 08:34:38 GMT
+Date: Thu, 17 Dec 2026 13:46:45 GMT
+Valid-Until: Sun, 27 Dec 2026 13:46:45 GMT
 Architectures: amd64 arm64
 Components: main
 Description: Quipu tool stack, repackaged from checksum-verified releases
