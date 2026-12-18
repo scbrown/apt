@@ -2,13 +2,13 @@ Origin: scbrown
 Label: scbrown stack
 Suite: canary
 Codename: canary
-Date: Fri, 18 Dec 2026 08:45:28 GMT
-Valid-Until: Mon, 28 Dec 2026 08:45:28 GMT
+Date: Fri, 18 Dec 2026 18:36:25 GMT
+Valid-Until: Mon, 28 Dec 2026 18:36:25 GMT
 Architectures: amd64 arm64
 Components: main
 Description: Quipu tool stack, repackaged from checksum-verified releases
 SHA256:
- ad55b26468d0845482bf705d064e83b97e136b0d9371170db3b02ad96bf03c6b             5181 main/binary-amd64/Packages
- 6be40f6e6cce187acf038e983973fcbdff6b786d7f70d71958234c19e842814b             1370 main/binary-amd64/Packages.gz
- 76716e22f41c0d9651d1375eb97c411f2062f9104fac3f7633cf3da49ad8cbcb             5181 main/binary-arm64/Packages
- a111569cae54af097206abd3cc28141371665083fe2368228817749d687978ad             1368 main/binary-arm64/Packages.gz
+ 937da0994e499af6fa71696ca60e7e078d9f1ad29af9b6f2727bc54c43c5c081             5181 main/binary-amd64/Packages
+ 8edbff55c11e6d924fcb482a9ce02176d7874f2dc6814a7f129f910edb002465             1370 main/binary-amd64/Packages.gz
+ 1a8b78367cc44e99392ebdad8ed290bf564fc863688e47e0db036b337e1a0241             5181 main/binary-arm64/Packages
+ 5305b801a715de358471d18feb2c5e3fd099af722c54b4e77dd6bdcc6207d16d             1368 main/binary-arm64/Packages.gz
