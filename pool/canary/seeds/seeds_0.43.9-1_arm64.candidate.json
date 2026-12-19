@@ -1,0 +1,10 @@
+{
+  "architecture": "arm64",
+  "archive_sha256": "9830ef2f878d0a28f60c18a701b572e81a06e31b7fb4ceb98569e0fc28c404e8",
+  "commit": "02ed824b7632f51accb6fd6ca03c3dc2d89fb188",
+  "deb_sha256": "dfc9b8e583777480058c19431590d39949ae0854d10e0c7c6a06e2fde6a918e1",
+  "package": "seeds",
+  "repository": "intigraph/seeds",
+  "tag": "seeds-ai-v0.43.9",
+  "version": "0.43.9-1"
+}
