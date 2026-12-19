@@ -63,22 +63,6 @@ MD5sum: ffcc1b72295aa71581c735133212c47b
 SHA256: c2ca78f4f1a36882ff8968b00700800e12e76472a4d072ca1aa63eb32bfc9d3c
 
 Package: camayoc
-Version: 0.1.10-1
-Architecture: arm64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/intigraph/camayoc
-Section: utils
-Priority: optional
-Depends: python3 (>= 3.10)
-Description: Camayoc: typed agent memory over Quipu
- Repackaged from the checksum-verified v0.1.10 release archive.
- Upstream archive sha256: 1ec65726cc7648c1a131c4439cbf8bf3c91c69132bf92513271f3cdd2a0770b0
-Filename: pool/stable/camayoc/camayoc_0.1.10-1_arm64.deb
-Size: 57156
-MD5sum: 9c62c45289cb7311b2a5a66566900c4e
-SHA256: 5434bff1cbdd2fd4f225e9a1da1d5430c2525ef85eec9479e65855ea34e1e56f
-
-Package: camayoc
 Version: 0.1.11-1
 Architecture: arm64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -125,6 +109,22 @@ Filename: pool/stable/camayoc/camayoc_0.1.13-1_arm64.deb
 Size: 119132
 MD5sum: b0882387b6160974c0757ce6c25e482e
 SHA256: e91ebefce0ee94ed1a3d6b2041bfa6c614be9accc4a642ee7d6b7eccddc96801
+
+Package: camayoc
+Version: 0.1.17-1
+Architecture: arm64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/intigraph/camayoc
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.10)
+Description: Camayoc: typed agent memory over Quipu
+ Repackaged from the checksum-verified v0.1.17 release archive.
+ Upstream archive sha256: 43c87e50cd9fef91c98a6936c7a006faeff231791800a62a72124cda7b69d75b
+Filename: pool/stable/camayoc/camayoc_0.1.17-1_arm64.deb
+Size: 119592
+MD5sum: 1d2ea7835034daffb97603bc0fef02fe
+SHA256: f289a7422d2b37c6a486eabee4a9cb3b5d86e72e6cdc3b58adeae21885560d72
 
 Package: desire-path
 Version: 0.14.1-1
