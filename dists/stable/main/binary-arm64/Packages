@@ -1,20 +1,4 @@
 Package: bobbin
-Version: 0.38.0-1
-Architecture: arm64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/bobbin
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Bobbin: semantic code and knowledge search
- Repackaged from the checksum-verified v0.38.0 release archive.
- Upstream archive sha256: f40866c74f31ea098dcddf29ff64f69e232aeedf5329579351858e008b62f85a
-Filename: pool/stable/bobbin/bobbin_0.38.0-1_arm64.deb
-Size: 35374792
-MD5sum: 54555628a749706fe1c8fac99edc4f44
-SHA256: 680d8f8a541e88e9e232261cfcd488aed3ce11970ac9aa50bc2cd244b2d8ca1e
-
-Package: bobbin
 Version: 0.38.1-1
 Architecture: arm64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -61,6 +45,22 @@ Filename: pool/stable/bobbin/bobbin_0.38.3-1_arm64.deb
 Size: 35326268
 MD5sum: ffcc1b72295aa71581c735133212c47b
 SHA256: c2ca78f4f1a36882ff8968b00700800e12e76472a4d072ca1aa63eb32bfc9d3c
+
+Package: bobbin
+Version: 0.38.4-1
+Architecture: arm64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/bobbin
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Bobbin: semantic code and knowledge search
+ Repackaged from the checksum-verified v0.38.4 release archive.
+ Upstream archive sha256: 754391c1884d81c922236ee662ef8bfed60316c82f9a93b32a5c767b8b234305
+Filename: pool/stable/bobbin/bobbin_0.38.4-1_arm64.deb
+Size: 35400520
+MD5sum: ad2eaacaecc81d760771366d19afa992
+SHA256: ad8f9f066a766249156fd1b13b280cdb07ba678ba8fd88db8e2ef52c0fe9d4f6
 
 Package: camayoc
 Version: 0.1.11-1
