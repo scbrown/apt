@@ -189,21 +189,6 @@ MD5sum: bdabd152a849d5a68413a6a557ec399f
 SHA256: 53cca4f3a643a537777a479206cdc8b4a1150c1f6d66223400f99ac88e8ba2e1
 
 Package: desire-path
-Version: 0.14.1-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/desire-path
-Section: utils
-Priority: optional
-Description: Desire Path: learn the paths agents actually take
- Repackaged from the checksum-verified v0.14.1 release archive.
- Upstream archive sha256: c063026ee124e802187f8934119a801c691f4395ac26257bd0ac9d5a68ee6eff
-Filename: pool/stable/desire-path/desire-path_0.14.1-1_amd64.deb
-Size: 4105884
-MD5sum: 19b9f367f3a4d630d1fcd1c7c9e4d1ae
-SHA256: 82a91843b9e099497e753acf7ec6f11431d4953b750abaebc61b9391dfc2a1a5
-
-Package: desire-path
 Version: 0.14.2-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -247,6 +232,21 @@ Filename: pool/stable/desire-path/desire-path_0.14.4-1_amd64.deb
 Size: 4113388
 MD5sum: 5b20e169b78175b959837289f9e62b9d
 SHA256: c17c1ed71180b0c11df7f4a2bc5763025810cdb446ad05216f79b28e6988c68a
+
+Package: desire-path
+Version: 0.15.0-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/desire-path
+Section: utils
+Priority: optional
+Description: Desire Path: learn the paths agents actually take
+ Repackaged from the checksum-verified v0.15.0 release archive.
+ Upstream archive sha256: 1e7b745a91233e092ffcc4b0c5e2411854f9c06b8341c671f6b0a09599682232
+Filename: pool/stable/desire-path/desire-path_0.15.0-1_amd64.deb
+Size: 4121400
+MD5sum: 9fcb58adc00054907c6af9525140f7f1
+SHA256: 87ced54a0bbfc3b9cbabc7c3e65a832400f17b4448b6f96e39b8fdcda12b0338
 
 Package: quipu
 Version: 0.19.24-2
@@ -383,7 +383,7 @@ MD5sum: a55e1e3130fc905e2c712d9dff0aa7c6
 SHA256: 0ca7b4362fc3880cc95a5d1b4f49a47f4e99c5d8431b70d611fa2e5c9a21e44f
 
 Package: tambo
-Version: 0.19.9-1
+Version: 0.19.13-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
 Homepage: https://github.com/scbrown/tambo
@@ -393,12 +393,12 @@ Breaks: caboodle (<< 0.3.5-1~)
 Replaces: caboodle (<< 0.3.5-1~)
 Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2)
 Description: Tambo: install and prove the Quipu tool stack (formerly CABOODLE)
- Repackaged from the checksum-verified v0.19.9 release archive.
- Upstream archive sha256: 47ea61f6adb2dc0f5dcad2e4da4d8a466ba3269ab928ca743b6792a52ffe342c
-Filename: pool/stable/tambo/tambo_0.19.9-1_amd64.deb
-Size: 1921760
-MD5sum: c7d0d377180df7e3207571622292510d
-SHA256: 458e430a51b0d9c31caf288c96ca19d46ee290b515108e84aeeb184ce1a3438a
+ Repackaged from the checksum-verified v0.19.13 release archive.
+ Upstream archive sha256: 9311a7ed9be32f68a9765db67405aa2a8100f60da990b8c56717c237ab5302b3
+Filename: pool/stable/tambo/tambo_0.19.13-1_amd64.deb
+Size: 1918852
+MD5sum: b47a6b8bb24c0ab18b57956e606d2e70
+SHA256: 13096cd3a020cf4364f64e5cf413d2eab43910dc73ee0bc1773c0fedf30b39fc
 
 Package: yupana
 Version: 0.19.2-2
