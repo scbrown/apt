@@ -1,6 +1,16 @@
 {
   "_note": "Served-pool retention (aegis-g68w.19). GitHub Pages refuses a site over 1 GB. Keep the newest `keep` versions of each pool/<channel>/<package>, plus declared rollback targets below. Removed versions stay in gh-pages history. Add a pin before a host config starts depending on an older version.",
   "keep": 4,
+  "managed": [
+    {
+      "channel": "canary",
+      "package": "seeds",
+      "architecture": "amd64",
+      "commit": "d93e4d9ad6940bee5786b6da077db5d293d5e1fd",
+      "installed": {"version": "0.44.3-1", "sha256": "9f53b365f0721409e190729ae98e52b3baf6962a03f090ade4a701872bcb6a7a"},
+      "previous": {"version": "0.44.2-1", "sha256": "c4ee44db13a450c4e3e82928532a7f42b5fb140e616b7a311cdd9af4d196254d"}
+    }
+  ],
   "protect": {
     "canary/seeds": [
       {"version": "0.27.0-1", "reason": "goldblum stack_apt_seeds_rollback_version: fetched by URL from pool/canary/seeds"},

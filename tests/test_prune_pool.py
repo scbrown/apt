@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Served-pool retention keeps newest versions, pins and indexed stable Seeds."""
+import hashlib
 import json
 import pathlib
 import subprocess
@@ -89,6 +90,89 @@ class PrunePool(unittest.TestCase):
         (self.root / "pool/stable/tool/notes.deb").unlink()
         self.assertNotEqual(self.run_prune(keep=1).returncode, 0)
         self.assertTrue((self.root / "pool/stable/tool/tool_1.0.0_amd64.deb").exists())
+
+
+class ManagedRetention(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root).decode().strip()
+
+    def index(self):
+        subprocess.run([sys.executable, str(ROOT / "scripts/index_repo.py"),
+                        "--channel", "canary", "--root", str(self.root)], check=True,
+                       capture_output=True)
+
+    def build(self, version):
+        control = self.root / "build/DEBIAN/control"
+        control.parent.mkdir(parents=True, exist_ok=True)
+        control.write_text(f"Package: tool\nVersion: {version}\nArchitecture: amd64\n"
+                           "Maintainer: Test <test@example.org>\nDescription: test\n")
+        deb = self.pool / f"tool_{version}_amd64.deb"
+        subprocess.run(["dpkg-deb", "--build", str(self.root / "build"), str(deb)],
+                       check=True, capture_output=True)
+        return deb
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name)
+        self.pool = self.root / "pool/canary/tool"
+        self.pool.mkdir(parents=True)
+        self.git("init", "-q")
+        self.old = self.build("1.8")
+        self.previous = self.build("1.9")
+        self.installed = self.build("1.10")
+        self.index()
+        self.git("add", "pool", "dists")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "snapshot")
+        self.record = {
+            "channel": "canary", "package": "tool", "architecture": "amd64",
+            "commit": self.git("rev-parse", "HEAD"),
+            "installed": {"version": "1.10", "sha256": hashlib.sha256(self.installed.read_bytes()).hexdigest()},
+            "previous": {"version": "1.9", "sha256": hashlib.sha256(self.previous.read_bytes()).hexdigest()},
+        }
+        self.build("1.11")
+        self.build("1.12")
+
+    def prune(self, *options):
+        policy = self.root / "policy.json"
+        policy.write_text(json.dumps({"keep": 2, "managed": [self.record]}))
+        return subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root),
+                               "--retention", str(policy), *options], capture_output=True, text=True)
+
+    def test_restore_before_pruning_and_refuse_dropped_install(self):
+        self.installed.unlink()
+        self.previous.unlink()
+        self.assertEqual(self.prune("--dry-run").returncode, 0)
+        self.assertFalse(self.installed.exists())
+        result = self.prune()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(self.old.exists())
+        self.assertTrue(self.previous.exists())
+        self.index()
+        result = self.prune("--verify-index")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        # Simulate a successful index build that omitted the installed package.
+        saved = self.installed.read_bytes()
+        self.installed.unlink()
+        self.index()
+        self.installed.write_bytes(saved)
+        result = self.prune("--verify-index")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("managed index entry", result.stderr)
+
+    def test_corrupt_existing_or_restored_bytes_stop_pruning(self):
+        self.previous.write_bytes(b"corrupt")
+        self.assertIn("changed managed package", self.prune().stderr)
+        self.previous.unlink()
+        self.record["previous"]["sha256"] = "0" * 64
+        self.assertIn("changed managed package", self.prune().stderr)
+        self.assertFalse(self.previous.exists())
+        self.assertTrue(self.old.exists())
+
+    def test_intervening_debian_release_requires_review(self):
+        self.build("1.10~rc1")
+        self.assertIn("incorrect predecessor", self.prune().stderr)
+        self.assertTrue(self.old.exists())
 
 
 if __name__ == "__main__":
