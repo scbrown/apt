@@ -21,9 +21,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          filter: blob:none
       - name: Check out the published tree
         run: |
-          git fetch origin gh-pages
+          git fetch --filter=blob:none origin gh-pages:refs/remotes/origin/gh-pages
           git worktree add site origin/gh-pages
       - name: Build packages for new releases
         env:
@@ -88,6 +90,8 @@ jobs:
           echo "BUILD_STATUS=$status" >> "$GITHUB_ENV"
           cp key.gpg key.asc site/
           touch site/.nojekyll
+      - name: Verify managed rollback coverage
+        run: python3 scripts/prune_pool.py --root site --retention retention.json --verify-index
       - name: Publish
         run: |
           # Refuse to push a tree Pages cannot deploy: a failed deploy leaves the
