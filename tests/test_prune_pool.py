@@ -49,6 +49,23 @@ class PrunePool(unittest.TestCase):
         self.assertTrue((self.root / "pool/canary/seeds/seeds_0.27.0-1_amd64.deb").exists())
         self.assertFalse((self.root / "pool/canary/seeds/seeds_0.28.0-1_amd64.deb").exists())
 
+    def test_shipped_policy_covers_managed_amd64_rollbacks(self):
+        policy = json.loads((ROOT / "retention.json").read_text())
+        pairs = {
+            (r["channel"], r["package"], r["installed"]["version"], r["previous"]["version"])
+            for r in policy["managed"] if r["architecture"] == "amd64"
+        }
+        required = {
+            ("canary", "seeds", "0.44.3-1", "0.44.2-1"),
+            ("canary", "seeds", "0.33.0-1", "0.32.0-1"),
+            ("stable", "bobbin", "0.38.3-1", "0.38.2-1"),
+            ("stable", "camayoc", "0.1.17-1", "0.1.13-1"),
+            ("stable", "desire-path", "0.15.0-1", "0.14.4-1"),
+            ("stable", "tambo", "0.19.13-1", "0.19.12-1"),
+            ("stable", "yupana", "0.25.9-2", "0.25.8-2"),
+        }
+        self.assertEqual(required - pairs, set())
+
     def test_shipped_policy_keeps_the_seeds_client_a_downstream_smoke_test_fetches(self):
         # A pruned pin is a 404 for a pinned-sha256 fetch, so the shipped policy must keep it
         # and must say why, so nobody drops it as "just a rollback target" when that moves.
