@@ -45,6 +45,19 @@ def read_published(root, path):
     return path.read_bytes()
 
 
+def release_hashes(release):
+    hashes = {}
+    for line in single(release, "SHA256").splitlines():
+        parts = line.split()
+        if not parts:
+            continue
+        if (len(parts) != 3 or not re.fullmatch(r"[0-9a-f]{64}", parts[0])
+                or not parts[1].isdigit() or parts[2] in hashes):
+            raise canary_gate.Refused("invalid-published-index-digest")
+        hashes[parts[2]] = (int(parts[1]), parts[0])
+    return hashes
+
+
 def published_seeds(root, keyring):
     """Exact legacy bytes from the previous signed, unexpired stable index.
 
@@ -67,15 +80,7 @@ def published_seeds(root, keyring):
     until = email.utils.parsedate_to_datetime(single(release, "Valid-Until"))
     if date.tzinfo is None or until.tzinfo is None or not date <= now < until:
         raise canary_gate.Refused("expired-or-future-published-release")
-    hashes = {}
-    for line in single(release, "SHA256").splitlines():
-        parts = line.split()
-        if not parts:
-            continue
-        if (len(parts) != 3 or not re.fullmatch(r"[0-9a-f]{64}", parts[0])
-                or not parts[1].isdigit() or parts[2] in hashes):
-            raise canary_gate.Refused("invalid-published-index-digest")
-        hashes[parts[2]] = (int(parts[1]), parts[0])
+    hashes = release_hashes(release)
     retained = {}
     for arch in ARCHES:
         name = f"main/binary-{arch}/Packages"

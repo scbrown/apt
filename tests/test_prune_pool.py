@@ -169,6 +169,14 @@ class ManagedRetention(unittest.TestCase):
         self.assertFalse(self.previous.exists())
         self.assertTrue(self.old.exists())
 
+    def test_refuse_changed_compressed_index(self):
+        self.assertEqual(self.prune().returncode, 0)
+        self.index()
+        (self.root / "dists/canary/main/binary-amd64/Packages.gz").write_bytes(b"changed")
+        result = self.prune("--verify-index")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Release mismatch", result.stderr)
+
     def test_intervening_debian_release_requires_review(self):
         self.build("1.10~rc1")
         self.assertIn("incorrect predecessor", self.prune().stderr)

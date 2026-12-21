@@ -7,6 +7,7 @@ Pages deploy began to fail, freezing the served index fleet-wide (aegis-g68w.19)
 
 Retention, per pool/<channel>/<package>/:
   * the newest `keep` versions (Debian version order), all arches;
+  * reviewed managed installs and their immediate predecessors;
   * every version named in retention.json "protect" (declared rollback targets);
   * every .deb the current signed stable index lists for Seeds, because the
     indexer's stable retention refuses when one of those exact files is missing.
@@ -24,7 +25,7 @@ import re
 import subprocess
 import sys
 
-from index_repo import ARCHES, single
+from index_repo import ARCHES, release_hashes, single
 
 DEB = re.compile(r"^(?P<pkg>[a-z0-9][a-z0-9+.-]*)_(?P<ver>[0-9][A-Za-z0-9.+~:-]*)_(?P<arch>[a-z0-9]+)\.deb$")
 
@@ -57,6 +58,32 @@ def check_row(rows, version, arch, filename, digest, size):
         raise SystemExit(f"REFUSED missing or inconsistent managed index entry {filename}")
 
 
+def checked_index(root, channel, arch, commit):
+    """Read the historical or freshly generated index covered by Release."""
+    if commit:
+        subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=root, check=True)
+
+    def read(name):
+        path = f"dists/{channel}/{name}"
+        if commit:
+            return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=root)
+        return (root / path).read_bytes()
+
+    release = email.parser.Parser().parsestr(read("Release").decode())
+    if single(release, "Suite") != channel:
+        raise SystemExit(f"REFUSED incorrect suite for {channel}")
+    hashes = release_hashes(release)
+    index = f"main/binary-{arch}/Packages"
+    data = read(index)
+    compressed = read(index + ".gz")
+    for name, blob in ((index, data), (index + ".gz", compressed)):
+        if hashes.get(name) != (len(blob), hashlib.sha256(blob).hexdigest()):
+            raise SystemExit(f"REFUSED Release mismatch for {channel}/{name}")
+    if gzip.decompress(compressed) != data:
+        raise SystemExit(f"REFUSED inconsistent compressed index {index}")
+    return data
+
+
 def managed_pins(root, inventory, verify, dry):
     """Check reviewed rollback pairs against immutable Pages history or final indexes."""
     if not isinstance(inventory, list) or not inventory:
@@ -68,6 +95,11 @@ def managed_pins(root, inventory, verify, dry):
         commit = record["commit"]
         installed, previous = record["installed"], record["previous"]
         version = installed["version"]
+        for pin in (installed, previous):
+            name = f"{package}_{pin['version']}_{arch}.deb"
+            if (not isinstance(pin["version"], str) or not DEB.fullmatch(name)
+                    or not re.fullmatch(r"[0-9a-f]{64}", pin["sha256"])):
+                raise SystemExit("REFUSED invalid managed version or digest")
         if (channel not in ("canary", "stable", "nightly") or arch not in ARCHES
                 or not re.fullmatch(r"[a-z0-9][a-z0-9+.-]+", package)
                 or not re.fullmatch(r"[0-9a-f]{40}", commit)):
@@ -78,14 +110,7 @@ def managed_pins(root, inventory, verify, dry):
             raise SystemExit(f"REFUSED duplicate managed install {identity}")
         seen.add(identity)
         directory = root / "pool" / group
-        index = f"dists/{channel}/main/binary-{arch}/Packages"
-        if verify:
-            data = (root / index).read_bytes()
-            if gzip.decompress((root / (index + ".gz")).read_bytes()) != data:
-                raise SystemExit(f"REFUSED inconsistent compressed index {index}")
-        else:
-            subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=root, check=True)
-            data = subprocess.check_output(["git", "show", f"{commit}:{index}"], cwd=root)
+        data = checked_index(root, channel, arch, None if verify else commit)
         rows = list(entries(data, package))
         versions = {single(row, "Version") for row in rows}
         for path in directory.glob(f"*_{arch}.deb"):
@@ -98,8 +123,6 @@ def managed_pins(root, inventory, verify, dry):
         for pin in (installed, previous):
             v, digest = pin["version"], pin["sha256"]
             name = f"{package}_{v}_{arch}.deb"
-            if not DEB.fullmatch(name) or not re.fullmatch(r"[0-9a-f]{64}", digest):
-                raise SystemExit("REFUSED invalid managed version or digest")
             path = directory / name
             filename = path.relative_to(root).as_posix()
             if path.resolve() != root.resolve() / filename:

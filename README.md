@@ -116,3 +116,21 @@ standard-library-only `camayoc_cli` module and bundled definitions/primer are
 installed as Python package data, with isolated `/usr/bin/python3 -I` entrypoints
 for `cy` and `camayoc`. No setup hooks run and no service, enrollment or graph
 write occurs during package installation. Python 3.10 or later is required.
+
+## Managed rollback inventory
+
+Before rolling out a version, add a reviewed entry to `managed` in
+`retention.json` for each channel, package, architecture and installed version.
+Keep overlapping entries during upgrades. Remove an entry only after the last
+installation has moved off that version. Use the full `gh-pages` commit from
+a verified publication containing both versions and copy the DEB SHA256 values
+from its Packages index. Record the greatest strictly lower Debian version as
+`previous`. A closer release in the pool requires a policy update.
+
+The scheduled publish workflow restores missing DEBs from that snapshot before
+pruning. It refuses changed bytes or incomplete index coverage, including
+packages excluded by stable admission. The existing Pages size limit still
+applies. To correct a bad inventory change, restore the last reviewed entries
+while retaining all active installs and let the next scheduled run sign and
+publish. For a package rollback, select the recorded previous version from
+the same signed channel.
