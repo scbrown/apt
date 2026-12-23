@@ -141,22 +141,6 @@ MD5sum: 6f3592845a10d66e49f28c2381bc77c2
 SHA256: 4dda9d1c92a683146fd3e1e0393e7ffe8c6af549cc706f5c20ab3d12e3c960b5
 
 Package: camayoc
-Version: 0.1.11-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/intigraph/camayoc
-Section: utils
-Priority: optional
-Depends: python3 (>= 3.10)
-Description: Camayoc: typed agent memory over Quipu
- Repackaged from the checksum-verified v0.1.11 release archive.
- Upstream archive sha256: 51309e02f6b0563a18e7e297bed711a2bd962681d46d2eb33cedbc46f0b03571
-Filename: pool/stable/camayoc/camayoc_0.1.11-1_amd64.deb
-Size: 57140
-MD5sum: ed710cf09740e4081533312736b406b3
-SHA256: 6866704a3228d199b00ca1ef8a743dc2b8248661080ea22cf8e0dd78f98064c8
-
-Package: camayoc
 Version: 0.1.12-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -203,6 +187,22 @@ Filename: pool/stable/camayoc/camayoc_0.1.17-1_amd64.deb
 Size: 119572
 MD5sum: bdabd152a849d5a68413a6a557ec399f
 SHA256: 53cca4f3a643a537777a479206cdc8b4a1150c1f6d66223400f99ac88e8ba2e1
+
+Package: camayoc
+Version: 0.1.20-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/intigraph/camayoc
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.10)
+Description: Camayoc: typed agent memory over Quipu
+ Repackaged from the checksum-verified v0.1.20 release archive.
+ Upstream archive sha256: 8b97b26e89572c712bba663c11a41d60eadad779c19885f277b7d0cc69df1284
+Filename: pool/stable/camayoc/camayoc_0.1.20-1_amd64.deb
+Size: 126860
+MD5sum: 52aa2d0ad1ce1ca283cf0009be82c122
+SHA256: ba7364139e1a32fafc736b2b37b4376dbaa48a3ef9bc8c75e65c6371205d5f49
 
 Package: desire-path
 Version: 0.14.4-1
@@ -263,6 +263,36 @@ Filename: pool/stable/desire-path/desire-path_0.15.2-1_amd64.deb
 Size: 4121384
 MD5sum: 724cc5c9cc42d8dbeaf67635c3653022
 SHA256: 0f9e4a66fad0f406811805bf509ab5f963f159629bc0d0444412b91e3726fd68
+
+Package: desire-path
+Version: 0.15.3-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/desire-path
+Section: utils
+Priority: optional
+Description: Desire Path: learn the paths agents actually take
+ Repackaged from the checksum-verified v0.15.3 release archive.
+ Upstream archive sha256: 3b0d0236684784945890397652e3628c7c8949bf8fda0671ce91fb7dd1ca5ea1
+Filename: pool/stable/desire-path/desire-path_0.15.3-1_amd64.deb
+Size: 4119964
+MD5sum: 0481f54a854275c7abbd1b4343fc659b
+SHA256: ece5ebe9737adbd4312dec564c8edc02374f868c85caec52d90e9271fe3b0c01
+
+Package: desire-path
+Version: 0.15.4-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/desire-path
+Section: utils
+Priority: optional
+Description: Desire Path: learn the paths agents actually take
+ Repackaged from the checksum-verified v0.15.4 release archive.
+ Upstream archive sha256: b57c1360f971b13c4dceaa88c01b32be4cffc384db3a15492e99263ca5b874e3
+Filename: pool/stable/desire-path/desire-path_0.15.4-1_amd64.deb
+Size: 4121804
+MD5sum: f4357c12a9dcf7c07782d9688b843719
+SHA256: 9a4517f29c33525a049b78b37d30fc7418a3e1738c8431609476ce85461967fe
 
 Package: quipu
 Version: 0.19.24-2
