@@ -133,7 +133,8 @@
     "python_data_files": [
       "camayoc_cli/data/brief.shapes.ttl",
       "camayoc_cli/data/home.shapes.ttl",
-      "camayoc_cli/data/job.shapes.ttl"
+      "camayoc_cli/data/job.shapes.ttl",
+      "camayoc_cli/data/recipes.shapes.ttl"
     ]
   }
 }
