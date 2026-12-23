@@ -235,21 +235,6 @@ MD5sum: 9fcb58adc00054907c6af9525140f7f1
 SHA256: 87ced54a0bbfc3b9cbabc7c3e65a832400f17b4448b6f96e39b8fdcda12b0338
 
 Package: desire-path
-Version: 0.15.1-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/desire-path
-Section: utils
-Priority: optional
-Description: Desire Path: learn the paths agents actually take
- Repackaged from the checksum-verified v0.15.1 release archive.
- Upstream archive sha256: c54f9a78f65f778cb4db1985580df48468ae19d9d1fd318d67193473ef5cb25d
-Filename: pool/stable/desire-path/desire-path_0.15.1-1_amd64.deb
-Size: 4121212
-MD5sum: d95efc11bacce8230b11cd1e19ffd022
-SHA256: dbe00cddf91acff880de684d1828541cc0399bfda0fe9d596a8a9eef09f93c2f
-
-Package: desire-path
 Version: 0.15.2-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -293,6 +278,21 @@ Filename: pool/stable/desire-path/desire-path_0.15.4-1_amd64.deb
 Size: 4121804
 MD5sum: f4357c12a9dcf7c07782d9688b843719
 SHA256: 9a4517f29c33525a049b78b37d30fc7418a3e1738c8431609476ce85461967fe
+
+Package: desire-path
+Version: 0.15.5-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/desire-path
+Section: utils
+Priority: optional
+Description: Desire Path: learn the paths agents actually take
+ Repackaged from the checksum-verified v0.15.5 release archive.
+ Upstream archive sha256: 70efa891a04a0d4ea3a1be1c9e189086d55adf566a06816ed0c473594177019f
+Filename: pool/stable/desire-path/desire-path_0.15.5-1_amd64.deb
+Size: 4122032
+MD5sum: 695a7e2a961021bb5083e24303297d8f
+SHA256: 07df3d92da287abf4de6b3d0bc3657a21292768bfb3c7f40e96b4a984dbd9d02
 
 Package: quipu
 Version: 0.19.24-2
