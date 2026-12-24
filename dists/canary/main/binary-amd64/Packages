@@ -1,20 +1,4 @@
 Package: seeds
-Version: 0.27.0-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/intigraph/seeds
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Seeds: a work-item board on a Quipu knowledge graph
- Repackaged from the checksum-verified seeds-ai-v0.27.0 release archive.
- Upstream archive sha256: 546b323150fd1af05606eb0a0bd7e5ed261aeb9a75bcf5d0ac781eb70c017f8b
-Filename: pool/canary/seeds/seeds_0.27.0-1_amd64.deb
-Size: 8077648
-MD5sum: c5d8ecf5ec08b872bf6c245ec6761f9c
-SHA256: 43e7b4c0528c0b434d9905cb3ded80e94c28fa6a3c7b2f3ff9aca0706f844eaa
-
-Package: seeds
 Version: 0.28.3-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -29,38 +13,6 @@ Filename: pool/canary/seeds/seeds_0.28.3-1_amd64.deb
 Size: 8118808
 MD5sum: 0baf5c710f1731d7af5c66d13360537a
 SHA256: 552a05f85ac44929d326d7f3cab351d6fbab10fb004933b1929a77b34a63f767
-
-Package: seeds
-Version: 0.31.12-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/intigraph/seeds
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Seeds: a work-item board on a Quipu knowledge graph
- Repackaged from the checksum-verified seeds-ai-v0.31.12 release archive.
- Upstream archive sha256: 2bcf8526e3558e3affa53e357a61be8632127c9ad61ecab88fea3b8263da477f
-Filename: pool/canary/seeds/seeds_0.31.12-1_amd64.deb
-Size: 8311148
-MD5sum: 7acdc4de2cef25cfd9ad871dbf22b226
-SHA256: 8a6e15fef014399f6d422ed3afc31be474153513c79e9cb104bdb64a57445026
-
-Package: seeds
-Version: 0.31.13-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/intigraph/seeds
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Seeds: a work-item board on a Quipu knowledge graph
- Repackaged from the checksum-verified seeds-ai-v0.31.13 release archive.
- Upstream archive sha256: 822ce668198c747670f69992c88c6e24ba9809d3e635e2addcafb168b77410c2
-Filename: pool/canary/seeds/seeds_0.31.13-1_amd64.deb
-Size: 8321500
-MD5sum: d6053b99cd7cfe4a080a527e1062911b
-SHA256: 99cfbc1fc14aecd34d821e4b77dd4b9a2eadf68515cf6ad417a42519b3179744
 
 Package: seeds
 Version: 0.32.0-1
