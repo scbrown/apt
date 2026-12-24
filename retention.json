@@ -90,6 +90,9 @@
       {"version": "0.48.0-1", "reason": "Next managed install, waiting for its deployment window. Its reader checks the installed version against this index at every start. Replace with a managed record once it is installed"},
       {"version": "0.49.1-1", "reason": "Candidate for the next Seeds decision. Retention only: this selects no host and installs nothing. Remove it if another version is chosen"}
     ],
+    "stable/caboodle": [
+      {"version": "0.3.5-1", "reason": "Installed transition package that only pulls in tambo. It has no older version to go back to: current tambo releases break every caboodle below 0.3.5-1~. To undo, go back with tambo"}
+    ],
     "stable/yupana": [
       {"version": "0.19.2-2", "reason": "goldblum stack_apt_yupana_rollback_version 0.19.2"}
     ]

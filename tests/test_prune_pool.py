@@ -121,6 +121,7 @@ class PrunePool(unittest.TestCase):
             ("stable", "yupana", "0.27.1-2", "0.27.0-2"),
         }
         self.assertEqual(required - pairs, set())
+        self.assertEqual([p["version"] for p in policy["protect"]["stable/caboodle"]], ["0.3.5-1"])
 
     def test_shipped_policy_keeps_the_seeds_client_a_downstream_smoke_test_fetches(self):
         # A pruned pin is a 404 for a pinned-sha256 fetch, so the shipped policy must keep it

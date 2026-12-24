@@ -9,6 +9,8 @@ on:
     branches: [main]
   schedule:
     - cron: "*/30 * * * *"
+    # Shortly after the Saturday pause, for anything merged during it.
+    - cron: "7 13 * * 6"
   workflow_dispatch:
   repository_dispatch:
     types: [release-published]
@@ -32,10 +34,11 @@ jobs:
       - name: Ask whether publishing is open
         id: ask
         # Saturday pause, for every trigger (scripts/publish_window.py). Exit 3 is
-        # "paused"; any other failure stops the run instead of publishing.
+        # "paused". Exit 4 (not the current main: an old run started again, or
+        # another branch) and any other failure stop the run instead of publishing.
         run: |
           rc=0
-          python3 scripts/publish_window.py || rc=$?
+          python3 scripts/publish_window.py --commit "$GITHUB_SHA" || rc=$?
           case "$rc" in
             0) echo "open=true" >> "$GITHUB_OUTPUT" ;;
             3) echo "open=false" >> "$GITHUB_OUTPUT"
@@ -134,11 +137,15 @@ jobs:
           fi
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
             commit -q -m "publish $(date -u +%Y-%m-%dT%H:%MZ)"
-          # Ask again: the run may have started before the pause.
+          # Ask again: the pause may have begun, or main may have moved on.
           rc=0
-          (cd .. && python3 scripts/publish_window.py) || rc=$?
+          (cd .. && python3 scripts/publish_window.py --commit "$GITHUB_SHA") || rc=$?
           if [ "$rc" = 3 ]; then
             echo "::warning::Saturday pause began during this run: nothing was pushed"
+            exit 0
+          fi
+          if [ "$rc" = 4 ]; then
+            echo "::warning::main moved on during this run: nothing was pushed, the run for the newer commit publishes"
             exit 0
           fi
           [ "$rc" = 0 ] || exit "$rc"
