@@ -2,13 +2,13 @@ Origin: scbrown
 Label: scbrown stack
 Suite: stable
 Codename: stable
-Date: Thu, 24 Dec 2026 08:40:11 GMT
-Valid-Until: Sun, 03 Jan 2027 08:40:11 GMT
+Date: Thu, 24 Dec 2026 09:43:04 GMT
+Valid-Until: Sun, 03 Jan 2027 09:43:04 GMT
 Architectures: amd64 arm64
 Components: main
 Description: Quipu tool stack, repackaged from checksum-verified releases
 SHA256:
- f68dc27bdd242ecc6c103c349e35e717bc4fd81c63153bdc6cbc2460df455930            24214 main/binary-amd64/Packages
- 60d750eabd4d4a147f769f4a98c6412a9f6d6970276a06ef9c5bb74711dcdc6c             5459 main/binary-amd64/Packages.gz
- b2b72b6d8bfe4724a02512c8bdff12096cfefb195f04cbd67e97ecaf2c153fb5            12577 main/binary-arm64/Packages
- 8476a002f52e566464e8e3d285c265bfb56937331f7ab9906fc27bce90025829             3017 main/binary-arm64/Packages.gz
+ 44919b132ca72d58d02b53d1bf99edf9e1f0ad8ed5350b06fd131ff4c7dc0138            24214 main/binary-amd64/Packages
+ 97131f06b5d1106f6eb57a9ba3997f43937c620e5549ab298f04eca701a5d1a4             5452 main/binary-amd64/Packages.gz
+ efdbe72a79acf0c0651e18c34d2cc46959a95e5317bf7c068fdd8ffeb8e993fd            12577 main/binary-arm64/Packages
+ b0a183b4e3d7d0e73ef6fbb74b949dd50a48b41df36dbb4c30c242949e60f172             3014 main/binary-arm64/Packages.gz
