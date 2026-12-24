@@ -427,24 +427,6 @@ MD5sum: b47a6b8bb24c0ab18b57956e606d2e70
 SHA256: 13096cd3a020cf4364f64e5cf413d2eab43910dc73ee0bc1773c0fedf30b39fc
 
 Package: tambo
-Version: 0.19.15-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/tambo
-Section: utils
-Priority: optional
-Breaks: caboodle (<< 0.3.5-1~)
-Replaces: caboodle (<< 0.3.5-1~)
-Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2)
-Description: Tambo: install and prove the Quipu tool stack (formerly CABOODLE)
- Repackaged from the checksum-verified v0.19.15 release archive.
- Upstream archive sha256: d1f1cd3dedd28fac60e8fe6ed7a04ba3bbfa21a2df02d6fe76eaabe0e5679800
-Filename: pool/stable/tambo/tambo_0.19.15-1_amd64.deb
-Size: 1908672
-MD5sum: 81c08b9799e27940c811025782737b88
-SHA256: 1d3306481708975185230ad5a6fd315675550385e3945143da26e0d6c0e91fac
-
-Package: tambo
 Version: 0.19.16-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -498,6 +480,24 @@ Size: 1917488
 MD5sum: bb60baf586b0f38164726f0654369160
 SHA256: d73feaafb8be8252f6cadec0b372cbfd44eaf808c008068705f24a3d4f3b40d3
 
+Package: tambo
+Version: 0.19.19-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/tambo
+Section: utils
+Priority: optional
+Breaks: caboodle (<< 0.3.5-1~)
+Replaces: caboodle (<< 0.3.5-1~)
+Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2)
+Description: Tambo: install and prove the Quipu tool stack (formerly CABOODLE)
+ Repackaged from the checksum-verified v0.19.19 release archive.
+ Upstream archive sha256: 83cbacce147590f48fd2278bea2ef4ec13b07d3cb79abf5c73f93eb0efadbfc3
+Filename: pool/stable/tambo/tambo_0.19.19-1_amd64.deb
+Size: 1912136
+MD5sum: c6511a6a23cc492e371a91db87ee2ea7
+SHA256: 3830af2e64ce5119040a408ab3b4da2c466ca3a7ab3ada61c0a32da3284a46a4
+
 Package: yupana
 Version: 0.19.2-2
 Architecture: amd64
@@ -547,22 +547,6 @@ MD5sum: 62efb960b707b3c67ca6edca4503dede
 SHA256: 4f62d390316dd83858b4a08827af56b85134778f35b3f82a6054f13e2389999c
 
 Package: yupana
-Version: 0.26.1-2
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/yupana
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Yupana: live structural code intelligence
- Repackaged from the checksum-verified v0.26.1 release archive.
- Upstream archive sha256: 728b7fea407c36a9dec93e2245ca67be65fbf97c3e4db2d974b5ae27e7e412ef
-Filename: pool/stable/yupana/yupana_0.26.1-2_amd64.deb
-Size: 6687596
-MD5sum: 798e5d57c7a9f1a99ff8dbde33089c02
-SHA256: 35d07a0e3b475a67b9aadb8e79a35db252f217b25b7313895da2612220c3ae6b
-
-Package: yupana
 Version: 0.26.2-2
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -609,3 +593,19 @@ Filename: pool/stable/yupana/yupana_0.27.1-2_amd64.deb
 Size: 6765192
 MD5sum: 1242e2b8683f7aac8d7bbf9b1845e556
 SHA256: bbcd861247cbaa099515a7ba158d8f6d402b18b935e64990e2b084e7e10facc7
+
+Package: yupana
+Version: 0.27.2-2
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/yupana
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Yupana: live structural code intelligence
+ Repackaged from the checksum-verified v0.27.2 release archive.
+ Upstream archive sha256: 259c9a2eab0babcf76e19991803ede9114aaffd685d88dec6c3ed081510cf46e
+Filename: pool/stable/yupana/yupana_0.27.2-2_amd64.deb
+Size: 6773320
+MD5sum: eaaaa1cba3fa8aec200797467f304e00
+SHA256: 25dd60dad44b18db6b3292043f4def53423ba2a5cd3d0a770e6fc5e5be19539b
