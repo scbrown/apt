@@ -117,6 +117,14 @@ installed as Python package data, with isolated `/usr/bin/python3 -I` entrypoint
 for `cy` and `camayoc`. No setup hooks run and no service, enrollment or graph
 write occurs during package installation. Python 3.10 or later is required.
 
+## Served versions
+
+The pool keeps the newest `keep` versions of each package. `keep_packages` in
+`retention.json` sets another number for one `<channel>/<package>`; the large
+packages keep 3, so that the site stays under its size limit. Do not go below 3:
+each publish builds the newest 3 releases again when they are missing. Managed
+and protected versions are kept in addition.
+
 ## Managed rollback inventory
 
 Before rolling out a version, add a reviewed entry to `managed` in

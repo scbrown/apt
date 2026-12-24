@@ -6,7 +6,8 @@ release of every tool, both arches), so the served tree reached 3.6 GB and the
 Pages deploy began to fail, freezing the served index fleet-wide (aegis-g68w.19).
 
 Retention, per pool/<channel>/<package>/:
-  * the newest `keep` versions (Debian version order), all arches;
+  * the newest `keep` versions (Debian version order), all arches, or the number
+    in `keep_packages` for that <channel>/<package>;
   * reviewed managed installs and their immediate predecessors;
   * every version named in retention.json "protect" (declared rollback targets);
   * every .deb the current signed stable index lists for Seeds, because the
@@ -179,8 +180,12 @@ def indexed_stable_seeds(root: pathlib.Path) -> set[str]:
     return keep
 
 
-def plan(root: pathlib.Path, keep: int, protect: dict[str, list[str]]):
+def plan(root: pathlib.Path, keep: int, protect: dict[str, list[str]], per_package: dict[str, int] | None = None):
     pool = root / "pool"
+    per_package = per_package or {}
+    unknown = sorted(name for name in per_package if not (pool / name).is_dir())
+    if unknown:
+        raise SystemExit("REFUSED keep_packages names no pool package: " + ", ".join(unknown))
     pinned_files = indexed_stable_seeds(root)
     removals, kept, missing_pins = [], [], []
     for group in sorted(p for p in pool.glob("*/*") if p.is_dir()):
@@ -192,7 +197,7 @@ def plan(root: pathlib.Path, keep: int, protect: dict[str, list[str]]):
                 raise SystemExit(f"REFUSED unrecognised pool file {deb}")
             debs.setdefault(m["ver"], []).append(deb)
         order = sorted(debs, key=functools.cmp_to_key(compare))
-        wanted = set(order[-keep:]) | set(protect.get(name, []))
+        wanted = set(order[-per_package.get(name, keep):]) | set(protect.get(name, []))
         missing_pins += [f"{name} {v}" for v in protect.get(name, []) if v not in debs]
         for version in order:
             for deb in sorted(debs[version]):
@@ -211,7 +216,8 @@ def main() -> int:
     args = parser.parse_args()
     policy = json.loads(args.retention.read_text())
     keep = int(policy["keep"])
-    if keep < 2:
+    per_package = {name: int(n) for name, n in policy.get("keep_packages", {}).items()}
+    if min([keep, *per_package.values()]) < 2:
         raise SystemExit("REFUSED keep < 2 leaves no rollback version")
     protect = {k: [p["version"] for p in v] for k, v in policy.get("protect", {}).items()}
     managed = {}
@@ -224,7 +230,7 @@ def main() -> int:
     planned = {f"{group} {v}" for group, versions in managed.items() for v in versions}
     for group, versions in managed.items():
         protect.setdefault(group, []).extend(versions)
-    removals, kept, missing = plan(args.root, keep, protect)
+    removals, kept, missing = plan(args.root, keep, protect, per_package)
     missing = [pin for pin in missing if not (args.dry_run and pin in planned)]
     if missing:
         # Never fabricated. To restore a version, record it as a managed install
