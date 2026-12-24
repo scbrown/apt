@@ -45,8 +45,15 @@ of up to 10 minutes.
 
 Nothing is published on Saturday from 09:00 to 13:00 UTC, whatever starts the run;
 publishing already stops at 08:45 so that the last change is visible everywhere in
-time. A change merged in the pause waits for the next run after 13:00. The hours are
-in `scripts/publish_window.py`.
+time. The hours are in `scripts/publish_window.py`. A change merged in the pause
+waits for the next run after 13:00; one is timed for 13:07, but GitHub may start it
+late. A run inside the pause ends green with its `publish` job skipped. If the pause
+begins during a run, that job is green too, with a warning, and `gh-pages` has no new
+commit. So after 13:00, check the served index; if the change is not there and no run
+is active, start the workflow once by hand.
+
+Only a run that holds the current `main` may publish. An old run that is started
+again fails, because it would apply its old retention rules.
 
 Each run finds new releases listed in `tools.json`, verifies and repackages them,
 regenerates the indexes and signs `InRelease` and `Release.gpg` with the repository key. A
@@ -149,6 +156,7 @@ The publish workflow restores missing DEBs from that snapshot before
 pruning. It refuses changed bytes or incomplete index coverage, including
 packages excluded by stable admission. The existing Pages size limit still
 applies. To correct a bad inventory change, restore the last reviewed entries
-while retaining all active installs; the run that this merge starts signs and
-publishes the result. For a package rollback, select the recorded previous version from
-the same signed channel.
+while retaining all active installs. The run that this merge starts signs and
+publishes the result; in the Saturday pause, the next run after it does. For a
+package rollback, select the recorded previous version from the same signed
+channel.
