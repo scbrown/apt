@@ -112,8 +112,8 @@ newline. Unknown/duplicate JSON fields or keys are refused. The receipt is:
 
 `measured_at` cannot be in the future. `expires_at` must be later and no more
 than 24 hours after measurement; a new stable copy requires an unexpired
-receipt. Already-admitted identical stable bytes need no renewed smoke every
-30 minutes: their signature, contract and **current** canary/key/topology/st
+receipt. Already-admitted identical stable bytes need no renewed smoke at every
+run: their signature, contract and **current** canary/key/topology/st
 policy are still checked on every index and no-op promotion. Changing policy
 invalidates mismatched receipts, rather than silently carrying approval over.
 Expiration never authorizes a new copy of an old stable version.

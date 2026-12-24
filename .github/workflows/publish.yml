@@ -2,7 +2,11 @@ name: publish
 
 # Repackage newly published stack releases and republish the signed apt repo.
 # The poll is the release trigger: no tool repository needs a change or a hand PR.
+# A merge publishes at once. The timer is only a fallback: GitHub starts it hours
+# apart, whatever the cron line says.
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
@@ -17,7 +21,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  window:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      open: ${{ steps.ask.outputs.open }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Ask whether publishing is open
+        id: ask
+        # Saturday pause, for every trigger (scripts/publish_window.py). Exit 3 is
+        # "paused"; any other failure stops the run instead of publishing.
+        run: |
+          rc=0
+          python3 scripts/publish_window.py || rc=$?
+          case "$rc" in
+            0) echo "open=true" >> "$GITHUB_OUTPUT" ;;
+            3) echo "open=false" >> "$GITHUB_OUTPUT"
+               echo "::warning::Saturday pause: nothing is published by this run" ;;
+            *) exit "$rc" ;;
+          esac
   publish:
+    needs: window
+    if: needs.window.outputs.open == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -107,6 +134,14 @@ jobs:
           fi
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
             commit -q -m "publish $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Ask again: the run may have started before the pause.
+          rc=0
+          (cd .. && python3 scripts/publish_window.py) || rc=$?
+          if [ "$rc" = 3 ]; then
+            echo "::warning::Saturday pause began during this run: nothing was pushed"
+            exit 0
+          fi
+          [ "$rc" = 0 ] || exit "$rc"
           git push origin HEAD:gh-pages
       - name: Fail on any refused or unknown release
         if: env.BUILD_STATUS != '0'
