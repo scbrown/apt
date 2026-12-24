@@ -85,13 +85,18 @@ class PrunePool(unittest.TestCase):
         self.assertIn("REFUSED protected version not in pool: canary/seeds 0.26.0-1", r.stderr)
         self.assertTrue(all(p.exists() for p in paths))
 
+    @staticmethod
+    def shipped_seeds_keep(policy):
+        # The number the shipped policy really uses for this package, not the general one.
+        return {"canary/seeds": policy["keep_packages"]["canary/seeds"]}
+
     def test_five_new_releases_keep_the_installed_and_the_next_version(self):
         policy = json.loads((ROOT / "retention.json").read_text())
         pins = {e["version"] for e in policy["protect"]["canary/seeds"]}
         self.assertIn("0.48.0-1", pins)
         for v in pins | {f"0.49.{n}-1" for n in range(5)}:
             self.deb("canary", "seeds", v)
-        r = self.run_prune(keep=policy["keep"], protect={
+        r = self.run_prune(keep=policy["keep"], per_package=self.shipped_seeds_keep(policy), protect={
             "canary/seeds": policy["protect"]["canary/seeds"]})
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("remove pool/canary/seeds/seeds_0.49.0-1_amd64.deb", r.stdout)
@@ -105,14 +110,15 @@ class PrunePool(unittest.TestCase):
             for r in policy["managed"] if r["architecture"] == "amd64"
         }
         required = {
+            ("canary", "seeds", "0.47.3-1", "0.47.2-1"),
             ("canary", "seeds", "0.47.0-1", "0.44.3-1"),
             ("canary", "seeds", "0.44.3-1", "0.44.2-1"),
             ("canary", "seeds", "0.33.0-1", "0.32.0-1"),
             ("stable", "bobbin", "0.39.0-1", "0.38.7-1"),
-            ("stable", "camayoc", "0.1.17-1", "0.1.13-1"),
-            ("stable", "desire-path", "0.15.0-1", "0.14.4-1"),
-            ("stable", "tambo", "0.19.13-1", "0.19.12-1"),
-            ("stable", "yupana", "0.25.9-2", "0.25.8-2"),
+            ("stable", "camayoc", "0.1.20-1", "0.1.17-1"),
+            ("stable", "desire-path", "0.15.7-1", "0.15.6-1"),
+            ("stable", "tambo", "0.19.18-1", "0.19.17-1"),
+            ("stable", "yupana", "0.27.1-2", "0.27.0-2"),
         }
         self.assertEqual(required - pairs, set())
 
@@ -125,7 +131,7 @@ class PrunePool(unittest.TestCase):
         self.assertIn("write-smoke", entries["0.28.3-1"])
         for v in set(entries) | {"0.28.0-1", "0.29.0-1", "0.29.1-1", "0.29.2-1"}:
             self.deb("canary", "seeds", v)
-        r = self.run_prune(keep=policy["keep"],
+        r = self.run_prune(keep=policy["keep"], per_package=self.shipped_seeds_keep(policy),
                            protect={"canary/seeds": [{"version": v} for v in entries]})
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue((self.root / "pool/canary/seeds/seeds_0.28.3-1_amd64.deb").exists())

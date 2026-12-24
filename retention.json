@@ -51,33 +51,37 @@
       "channel": "stable",
       "package": "camayoc",
       "architecture": "amd64",
-      "commit": "43dbb644e4478251fc7a588d9a5b400c91deb137",
-      "installed": {"version": "0.1.17-1", "sha256": "53cca4f3a643a537777a479206cdc8b4a1150c1f6d66223400f99ac88e8ba2e1"},
-      "previous": {"version": "0.1.13-1", "sha256": "a89f186cb8d2b464ba4ee220405e5b77e4e01f770149a6ab638a0a206e68e608"}
+      "commit": "dbc286d4b8c2d427fbe40a0b283a451b44779f62",
+      "reason": "0.1.20-1 is installed on a managed host (read 2026-12-24); 0.1.17-1 is its rollback",
+      "installed": {"version": "0.1.20-1", "sha256": "ba7364139e1a32fafc736b2b37b4376dbaa48a3ef9bc8c75e65c6371205d5f49"},
+      "previous": {"version": "0.1.17-1", "sha256": "53cca4f3a643a537777a479206cdc8b4a1150c1f6d66223400f99ac88e8ba2e1"}
     },
     {
       "channel": "stable",
       "package": "desire-path",
       "architecture": "amd64",
-      "commit": "43dbb644e4478251fc7a588d9a5b400c91deb137",
-      "installed": {"version": "0.15.0-1", "sha256": "87ced54a0bbfc3b9cbabc7c3e65a832400f17b4448b6f96e39b8fdcda12b0338"},
-      "previous": {"version": "0.14.4-1", "sha256": "c17c1ed71180b0c11df7f4a2bc5763025810cdb446ad05216f79b28e6988c68a"}
+      "commit": "dbc286d4b8c2d427fbe40a0b283a451b44779f62",
+      "reason": "0.15.7-1 is installed on a managed host (read 2026-12-24); 0.15.6-1 is its rollback",
+      "installed": {"version": "0.15.7-1", "sha256": "f708c6be2c8478b88da5216aa76a61cbbfd39d338f4a61c6f3389f79726b897d"},
+      "previous": {"version": "0.15.6-1", "sha256": "219e08af325a682d023b6f9282e3286a0293b61a899b6794bf4079b4ccc6ca78"}
     },
     {
       "channel": "stable",
       "package": "tambo",
       "architecture": "amd64",
-      "commit": "43dbb644e4478251fc7a588d9a5b400c91deb137",
-      "installed": {"version": "0.19.13-1", "sha256": "13096cd3a020cf4364f64e5cf413d2eab43910dc73ee0bc1773c0fedf30b39fc"},
-      "previous": {"version": "0.19.12-1", "sha256": "0ca7b4362fc3880cc95a5d1b4f49a47f4e99c5d8431b70d611fa2e5c9a21e44f"}
+      "commit": "dbc286d4b8c2d427fbe40a0b283a451b44779f62",
+      "reason": "0.19.18-1 is installed on a managed host (read 2026-12-24); 0.19.17-1 is its rollback",
+      "installed": {"version": "0.19.18-1", "sha256": "d73feaafb8be8252f6cadec0b372cbfd44eaf808c008068705f24a3d4f3b40d3"},
+      "previous": {"version": "0.19.17-1", "sha256": "6d329ae3200cbec677cc9bda4c7f235a5e4f78de86b979ce314ffd8463c1d4c8"}
     },
     {
       "channel": "stable",
       "package": "yupana",
       "architecture": "amd64",
-      "commit": "43dbb644e4478251fc7a588d9a5b400c91deb137",
-      "installed": {"version": "0.25.9-2", "sha256": "4f62d390316dd83858b4a08827af56b85134778f35b3f82a6054f13e2389999c"},
-      "previous": {"version": "0.25.8-2", "sha256": "ca90b32f0977f14a4a64d5b6c310932093689611ed7fdd87f7dbda7d48cdfea5"}
+      "commit": "dbc286d4b8c2d427fbe40a0b283a451b44779f62",
+      "reason": "0.27.1-2 is installed on a managed host (read 2026-12-24); 0.27.0-2 is its rollback",
+      "installed": {"version": "0.27.1-2", "sha256": "bbcd861247cbaa099515a7ba158d8f6d402b18b935e64990e2b084e7e10facc7"},
+      "previous": {"version": "0.27.0-2", "sha256": "db3651a6800ae43b161d000616759c27d3c5b2ce6457fb94b7c3858e9968732d"}
     }
   ],
   "protect": {
