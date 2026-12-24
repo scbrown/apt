@@ -6,6 +6,14 @@
       "channel": "canary",
       "package": "seeds",
       "architecture": "amd64",
+      "commit": "c0f199588c2a61666475d67994ff449a432d8a80",
+      "installed": {"version": "0.47.3-1", "sha256": "7a5da16466975e7a4cbb74550039571165c27dd5da93892405fc97b8c3254571"},
+      "previous": {"version": "0.47.2-1", "sha256": "66a6a7faf5689c87455294474ee8286cdcde2dd1a79b7c6ffc6a07a2a80b4a67"}
+    },
+    {
+      "channel": "canary",
+      "package": "seeds",
+      "architecture": "amd64",
       "commit": "f6d8cf4c73eff92758cc96ad87c07a62a4ff9ec8",
       "installed": {"version": "0.47.0-1", "sha256": "24c8f7765e9dbda10c83045474ce0371671c24ae0ed020fde8be0dd551f573b4"},
       "previous": {"version": "0.44.3-1", "sha256": "9f53b365f0721409e190729ae98e52b3baf6962a03f090ade4a701872bcb6a7a"}
