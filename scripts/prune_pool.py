@@ -11,6 +11,8 @@ Retention, per pool/<channel>/<package>/:
   * every version named in retention.json "protect" (declared rollback targets);
   * every .deb the current signed stable index lists for Seeds, because the
     indexer's stable retention refuses when one of those exact files is missing.
+A declared version that is missing refuses the publish, before anything is
+removed and again against the finished index: a host may depend on it.
 Everything else is removed from the working tree only. The bytes remain in the
 gh-pages history; nothing here rewrites history or touches signatures.
 """
@@ -145,6 +147,26 @@ def managed_pins(root, inventory, verify, dry):
     return pins
 
 
+def protected_pins(root, protect):
+    """Require every declared pin in the finished index, with the exact bytes."""
+    for group, versions in protect.items():
+        channel, package = group.split("/")
+        rows = [(arch, row) for arch in ARCHES
+                if (root / f"dists/{channel}/main/binary-{arch}/Packages").exists()
+                for row in entries(checked_index(root, channel, arch, None), package)]
+        for version in versions:
+            found = [(arch, row) for arch, row in rows if single(row, "Version") == version]
+            if not found:
+                raise SystemExit(f"REFUSED protected version not in the index: {group} {version}")
+            for arch, row in found:
+                path = root / "pool" / group / f"{package}_{version}_{arch}.deb"
+                if not path.exists():
+                    raise SystemExit(f"REFUSED protected package missing {path.name}")
+                blob = path.read_bytes()
+                check_row([row], version, arch, path.relative_to(root).as_posix(),
+                          hashlib.sha256(blob).hexdigest(), len(blob))
+
+
 def indexed_stable_seeds(root: pathlib.Path) -> set[str]:
     keep = set()
     for packages in (root / "dists/stable/main").glob("binary-*/Packages"):
@@ -196,14 +218,18 @@ def main() -> int:
     if args.verify_index or "managed" in policy:
         managed = managed_pins(args.root, policy["managed"], args.verify_index, args.dry_run)
     if args.verify_index:
+        protected_pins(args.root, protect)
         return 0
+    # Managed versions are restored above; a dry run only names them.
+    planned = {f"{group} {v}" for group, versions in managed.items() for v in versions}
     for group, versions in managed.items():
         protect.setdefault(group, []).extend(versions)
     removals, kept, missing = plan(args.root, keep, protect)
-    for pin in missing:
-        # A pin absent from the pool is reported, never fabricated or fatal: it may
-        # predate this repository or already be absent upstream.
-        print(f"WARN protected version not in pool: {pin}", file=sys.stderr)
+    missing = [pin for pin in missing if not (args.dry_run and pin in planned)]
+    if missing:
+        # Never fabricated. To restore a version, record it as a managed install
+        # with the published commit that last held it.
+        raise SystemExit("REFUSED protected version not in pool: " + ", ".join(missing))
     freed = sum(d.stat().st_size for d in removals)
     total = freed + sum(d.stat().st_size for d in kept)
     for deb in removals:
