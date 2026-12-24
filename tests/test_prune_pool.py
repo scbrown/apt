@@ -49,6 +49,26 @@ class PrunePool(unittest.TestCase):
         self.assertTrue((self.root / "pool/canary/seeds/seeds_0.27.0-1_amd64.deb").exists())
         self.assertFalse((self.root / "pool/canary/seeds/seeds_0.28.0-1_amd64.deb").exists())
 
+    def test_missing_protected_version_refuses_before_any_removal(self):
+        paths = [self.deb("canary", "seeds", v) for v in ("0.27.0-1", "0.28.0-1", "0.28.3-1", "0.29.0-1")]
+        r = self.run_prune(keep=2, protect={"canary/seeds": [{"version": "0.26.0-1"}]})
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("REFUSED protected version not in pool: canary/seeds 0.26.0-1", r.stderr)
+        self.assertTrue(all(p.exists() for p in paths))
+
+    def test_five_new_releases_keep_the_installed_and_the_next_version(self):
+        policy = json.loads((ROOT / "retention.json").read_text())
+        pins = {e["version"] for e in policy["protect"]["canary/seeds"]}
+        self.assertIn("0.48.0-1", pins)
+        for v in pins | {f"0.49.{n}-1" for n in range(5)}:
+            self.deb("canary", "seeds", v)
+        r = self.run_prune(keep=policy["keep"], protect={
+            "canary/seeds": policy["protect"]["canary/seeds"]})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("remove pool/canary/seeds/seeds_0.49.0-1_amd64.deb", r.stdout)
+        left = {p.name for p in (self.root / "pool/canary/seeds").iterdir()}
+        self.assertEqual({f"seeds_{v}_amd64.deb" for v in pins} - left, set())
+
     def test_shipped_policy_covers_managed_amd64_rollbacks(self):
         policy = json.loads((ROOT / "retention.json").read_text())
         pairs = {
@@ -56,6 +76,7 @@ class PrunePool(unittest.TestCase):
             for r in policy["managed"] if r["architecture"] == "amd64"
         }
         required = {
+            ("canary", "seeds", "0.47.0-1", "0.44.3-1"),
             ("canary", "seeds", "0.44.3-1", "0.44.2-1"),
             ("canary", "seeds", "0.33.0-1", "0.32.0-1"),
             ("stable", "bobbin", "0.38.3-1", "0.38.2-1"),
@@ -73,7 +94,7 @@ class PrunePool(unittest.TestCase):
         entries = {e["version"]: e["reason"] for e in policy["protect"]["canary/seeds"]}
         self.assertIn("0.28.3-1", entries)
         self.assertIn("write-smoke", entries["0.28.3-1"])
-        for v in ("0.27.0-1", "0.28.0-1", "0.28.3-1", "0.29.0-1", "0.29.1-1", "0.29.2-1"):
+        for v in set(entries) | {"0.28.0-1", "0.29.0-1", "0.29.1-1", "0.29.2-1"}:
             self.deb("canary", "seeds", v)
         r = self.run_prune(keep=policy["keep"],
                            protect={"canary/seeds": [{"version": v} for v in entries]})
@@ -149,10 +170,11 @@ class ManagedRetention(unittest.TestCase):
         }
         self.build("1.11")
         self.build("1.12")
+        self.protect = {}
 
     def prune(self, *options):
         policy = self.root / "policy.json"
-        policy.write_text(json.dumps({"keep": 2, "managed": [self.record]}))
+        policy.write_text(json.dumps({"keep": 2, "managed": [self.record], "protect": self.protect}))
         return subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root),
                                "--retention", str(policy), *options], capture_output=True, text=True)
 
@@ -176,6 +198,22 @@ class ManagedRetention(unittest.TestCase):
         result = self.prune("--verify-index")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("managed index entry", result.stderr)
+
+    def test_index_without_a_protected_version_is_refused(self):
+        self.protect = {"canary/tool": [{"version": "1.8"}]}
+        self.assertEqual(self.prune().returncode, 0)
+        self.assertTrue(self.old.exists())
+        self.index()
+        result = self.prune("--verify-index")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        # The index step can leave a package out although its file is there.
+        saved = self.old.read_bytes()
+        self.old.unlink()
+        self.index()
+        self.old.write_bytes(saved)
+        result = self.prune("--verify-index")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("protected version not in the index: canary/tool 1.8", result.stderr)
 
     def test_corrupt_existing_or_restored_bytes_stop_pruning(self):
         self.previous.write_bytes(b"corrupt")
