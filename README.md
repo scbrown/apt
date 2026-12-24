@@ -37,9 +37,19 @@ arm64 release (Quipu, Bobbin, Seeds, Desire Path).
 
 ## How it publishes
 
-`.github/workflows/publish.yml` runs every 30 minutes and on dispatch. It finds
-new releases listed in `tools.json`, verifies and repackages them, regenerates
-the indexes and signs `InRelease` and `Release.gpg` with the repository key. A
+`.github/workflows/publish.yml` runs on every push to `main`, on dispatch and on a
+timer. GitHub starts the timer hours apart (5 h 45 min in the median, up to 20 h,
+measured over 40 runs), so do not count on it. A merge is live only when the served
+index shows it: allow about 5 minutes for the run and the Pages build, plus a cache
+of up to 10 minutes.
+
+Nothing is published on Saturday from 09:00 to 13:00 UTC, whatever starts the run;
+publishing already stops at 08:45 so that the last change is visible everywhere in
+time. A change merged in the pause waits for the next run after 13:00. The hours are
+in `scripts/publish_window.py`.
+
+Each run finds new releases listed in `tools.json`, verifies and repackages them,
+regenerates the indexes and signs `InRelease` and `Release.gpg` with the repository key. A
 refused checksum fails the run and publishes nothing for that tool.
 
 Seeds stable releases additionally require an Ops-signed canary write-smoke
@@ -135,10 +145,10 @@ a verified publication containing both versions and copy the DEB SHA256 values
 from its Packages index. Record the greatest strictly lower Debian version as
 `previous`. A closer release in the pool requires a policy update.
 
-The scheduled publish workflow restores missing DEBs from that snapshot before
+The publish workflow restores missing DEBs from that snapshot before
 pruning. It refuses changed bytes or incomplete index coverage, including
 packages excluded by stable admission. The existing Pages size limit still
 applies. To correct a bad inventory change, restore the last reviewed entries
-while retaining all active installs and let the next scheduled run sign and
-publish. For a package rollback, select the recorded previous version from
+while retaining all active installs; the run that this merge starts signs and
+publishes the result. For a package rollback, select the recorded previous version from
 the same signed channel.
