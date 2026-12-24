@@ -78,6 +78,22 @@ Size: 30212412
 MD5sum: 8d88eedaada6d627a7e652ba41f89978
 SHA256: b7b44a1b3de8b437b7cf6734a8c563b383984205fe3dd9494e1a7fb072456958
 
+Package: bobbin
+Version: 0.38.7-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/bobbin
+Section: utils
+Priority: optional
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Description: Bobbin: semantic code and knowledge search
+ Repackaged from the checksum-verified v0.38.7 release archive.
+ Upstream archive sha256: 9711abfa828a424e179c00d8c1577ea96f46a27d1e46d63085a09ebcf2dd2050
+Filename: pool/stable/bobbin/bobbin_0.38.7-1_amd64.deb
+Size: 30220816
+MD5sum: 8b1a100872fad67ff1e2644ca6295101
+SHA256: d88927c5a920e3bf37ee46a1fe62aaa19ff31cf5da4937f713fea2fd0ef91db5
+
 Package: caboodle
 Version: 0.3.4-1
 Architecture: amd64
