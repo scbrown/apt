@@ -1,52 +1,4 @@
 Package: bobbin
-Version: 0.38.2-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/bobbin
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Bobbin: semantic code and knowledge search
- Repackaged from the checksum-verified v0.38.2 release archive.
- Upstream archive sha256: 543b55082372c6435917dbbb30000238b324da1ee36ec5deb8c8c56ec1b0964b
-Filename: pool/stable/bobbin/bobbin_0.38.2-1_amd64.deb
-Size: 30189404
-MD5sum: 4bbcf41d6b45b04ca864ba497d5f5940
-SHA256: b84b0eef21ad62ae9bccd7c17d5fb4d0d8371e40ee19295e5365b6c7447601c7
-
-Package: bobbin
-Version: 0.38.3-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/bobbin
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Bobbin: semantic code and knowledge search
- Repackaged from the checksum-verified v0.38.3 release archive.
- Upstream archive sha256: cbf8e803b1134bbac92ba5e854bf9fca4682c0541ce56257025dfdd43d0734bd
-Filename: pool/stable/bobbin/bobbin_0.38.3-1_amd64.deb
-Size: 30182844
-MD5sum: ee37220d3090909a4cf4a5fecab01f16
-SHA256: 3311a857df47cddaf4c5de802e4fba45bd821e3dd34112f8105eb1c78aef9364
-
-Package: bobbin
-Version: 0.38.6-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/bobbin
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
-Description: Bobbin: semantic code and knowledge search
- Repackaged from the checksum-verified v0.38.6 release archive.
- Upstream archive sha256: 6725de29c7f2f9fa5f1c25f41f2778f40240b4a841a544a540d194c6248645b2
-Filename: pool/stable/bobbin/bobbin_0.38.6-1_amd64.deb
-Size: 30212412
-MD5sum: 8d88eedaada6d627a7e652ba41f89978
-SHA256: b7b44a1b3de8b437b7cf6734a8c563b383984205fe3dd9494e1a7fb072456958
-
-Package: bobbin
 Version: 0.38.7-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -309,22 +261,6 @@ Filename: pool/stable/desire-path/desire-path_0.15.7-1_amd64.deb
 Size: 4128924
 MD5sum: 99e8ae8315bf45bd2541352aaf0b4040
 SHA256: f708c6be2c8478b88da5216aa76a61cbbfd39d338f4a61c6f3389f79726b897d
-
-Package: quipu
-Version: 0.19.24-2
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/quipu
-Section: utils
-Priority: optional
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 4.1.1)
-Description: Quipu: a governed temporal knowledge graph
- Repackaged from the checksum-verified quipu-ai-v0.19.24 release archive.
- Upstream archive sha256: 19f8aaa19fe474fc65e8e97d6144a4ba0e5c80fa54448c924eb06ba03de2ad0c
-Filename: pool/stable/quipu/quipu_0.19.24-2_amd64.deb
-Size: 25307668
-MD5sum: be76ee0e28a1411342fc6edfbf64e351
-SHA256: ab48684a177101bca9056a138cee329ebb194fbf29e554cbf0b1615ebc0dc5f0
 
 Package: quipu
 Version: 0.19.25-2
