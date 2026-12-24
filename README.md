@@ -52,8 +52,18 @@ begins during a run, that job is green too, with a warning, and `gh-pages` has n
 commit. So after 13:00, check the served index; if the change is not there and no run
 is active, start the workflow once by hand.
 
-Only a run that holds the current `main` may publish. An old run that is started
-again fails, because it would apply its old retention rules.
+Only a run that holds the current `main` may publish, because an older commit would
+apply its old retention rules and could remove versions that are still needed. To
+publish again, never use "Re-run" on an old run. Outside the pause, start a new run
+on the current `main` instead: `gh workflow run publish.yml --ref main`.
+
+- From `d3635f4d` onward, a run skips publication during the pause. Outside the pause
+  it fails the initial check if its commit differs from the current `main`.
+- **Runs from before `d3635f4d` do not check it. Do not re-run them**: GitHub uses the
+  old workflow of that commit, so such a run can still publish with the old rules.
+
+A green run without a new `gh-pages` commit is normal when nothing changed. Its log
+then says `no new packages`.
 
 Each run finds new releases listed in `tools.json`, verifies and repackages them,
 regenerates the indexes and signs `InRelease` and `Release.gpg` with the repository key. A
