@@ -57,8 +57,8 @@ apply its old retention rules and could remove versions that are still needed. T
 publish again, never use "Re-run" on an old run. Outside the pause, start a new run
 on the current `main` instead: `gh workflow run publish.yml --ref main`.
 
-- Runs of commit `d3635f4d` and later check this themselves: an old one that is
-  started again fails before it changes anything.
+- From `d3635f4d` onward, a run skips publication during the pause. Outside the pause
+  it fails the initial check if its commit differs from the current `main`.
 - **Runs from before `d3635f4d` do not check it. Do not re-run them**: GitHub uses the
   old workflow of that commit, so such a run can still publish with the old rules.
 
