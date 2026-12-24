@@ -1,6 +1,11 @@
 {
   "_note": "Served-pool retention (aegis-g68w.19). GitHub Pages refuses a site over 1 GB. Keep the newest `keep` versions of each pool/<channel>/<package>, plus declared rollback targets below. Removed versions stay in gh-pages history. Add a pin before a host config starts depending on an older version.",
   "keep": 4,
+  "keep_packages": {
+    "canary/seeds": 3,
+    "stable/bobbin": 3,
+    "stable/quipu": 3
+  },
   "managed": [
     {
       "channel": "canary",
@@ -38,9 +43,9 @@
       "channel": "stable",
       "package": "bobbin",
       "architecture": "amd64",
-      "commit": "43dbb644e4478251fc7a588d9a5b400c91deb137",
-      "installed": {"version": "0.38.3-1", "sha256": "3311a857df47cddaf4c5de802e4fba45bd821e3dd34112f8105eb1c78aef9364"},
-      "previous": {"version": "0.38.2-1", "sha256": "b84b0eef21ad62ae9bccd7c17d5fb4d0d8371e40ee19295e5365b6c7447601c7"}
+      "commit": "4f9bd74efaee65012db55acb16a5296713d63938",
+      "installed": {"version": "0.39.0-1", "sha256": "25e9c9dc0712d02c55832000ba8f2ee60d1e8c44cb48aa271767ab0a8150f46a"},
+      "previous": {"version": "0.38.7-1", "sha256": "d88927c5a920e3bf37ee46a1fe62aaa19ff31cf5da4937f713fea2fd0ef91db5"}
     },
     {
       "channel": "stable",

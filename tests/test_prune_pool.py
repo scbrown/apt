@@ -24,9 +24,9 @@ class PrunePool(unittest.TestCase):
         path.write_bytes(b"x" * 10)
         return path
 
-    def run_prune(self, keep=2, protect=None, dry=False):
+    def run_prune(self, keep=2, protect=None, dry=False, per_package=None):
         policy = self.root / "retention.json"
-        policy.write_text(json.dumps({"keep": keep, "protect": protect or {}}))
+        policy.write_text(json.dumps({"keep": keep, "protect": protect or {}, "keep_packages": per_package or {}}))
         argv = [sys.executable, str(SCRIPT), "--root", str(self.root), "--retention", str(policy)]
         return subprocess.run(argv + (["--dry-run"] if dry else []), capture_output=True, text=True)
 
@@ -48,6 +48,35 @@ class PrunePool(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue((self.root / "pool/canary/seeds/seeds_0.27.0-1_amd64.deb").exists())
         self.assertFalse((self.root / "pool/canary/seeds/seeds_0.28.0-1_amd64.deb").exists())
+
+    def test_a_package_can_keep_another_number_of_versions(self):
+        for pkg in ("big", "small"):
+            for n in range(1, 6):
+                self.deb("stable", pkg, f"1.{n}.0")
+                self.deb("canary", pkg, f"1.{n}.0")
+        r = self.run_prune(keep=4, per_package={"stable/big": 3},
+                           protect={"stable/big": [{"version": "1.1.0"}]})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        left = {g: sorted(p.name.split("_")[1] for p in (self.root / "pool" / g).iterdir())
+                for g in ("stable/big", "stable/small", "canary/big")}
+        # The pinned version stays in addition; the same name in another channel keeps the default.
+        self.assertEqual(left["stable/big"], ["1.1.0", "1.3.0", "1.4.0", "1.5.0"])
+        self.assertEqual(left["stable/small"], ["1.2.0", "1.3.0", "1.4.0", "1.5.0"])
+        self.assertEqual(left["canary/big"], ["1.2.0", "1.3.0", "1.4.0", "1.5.0"])
+
+    def test_bad_per_package_number_refuses_before_any_removal(self):
+        paths = [self.deb("stable", "tool", f"1.{n}.0") for n in range(5)]
+        for bad, message in (({"stable/tool": 1}, "keep < 2"), ({"stable/tol": 3}, "names no pool package: stable/tol")):
+            r = self.run_prune(keep=2, per_package=bad)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn(message, r.stderr)
+            self.assertTrue(all(p.exists() for p in paths))
+
+    def test_shipped_policy_keeps_at_least_the_releases_each_publish_builds(self):
+        policy = json.loads((ROOT / "retention.json").read_text())
+        workflow = (ROOT / ".github/workflows/publish.yml").read_text()
+        built = int(workflow.split("--latest ")[1].split()[0])
+        self.assertGreaterEqual(min([policy["keep"], *policy["keep_packages"].values()]), built)
 
     def test_missing_protected_version_refuses_before_any_removal(self):
         paths = [self.deb("canary", "seeds", v) for v in ("0.27.0-1", "0.28.0-1", "0.28.3-1", "0.29.0-1")]
@@ -79,7 +108,7 @@ class PrunePool(unittest.TestCase):
             ("canary", "seeds", "0.47.0-1", "0.44.3-1"),
             ("canary", "seeds", "0.44.3-1", "0.44.2-1"),
             ("canary", "seeds", "0.33.0-1", "0.32.0-1"),
-            ("stable", "bobbin", "0.38.3-1", "0.38.2-1"),
+            ("stable", "bobbin", "0.39.0-1", "0.38.7-1"),
             ("stable", "camayoc", "0.1.17-1", "0.1.13-1"),
             ("stable", "desire-path", "0.15.0-1", "0.14.4-1"),
             ("stable", "tambo", "0.19.13-1", "0.19.12-1"),
