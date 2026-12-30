@@ -379,24 +379,6 @@ MD5sum: bb60baf586b0f38164726f0654369160
 SHA256: d73feaafb8be8252f6cadec0b372cbfd44eaf808c008068705f24a3d4f3b40d3
 
 Package: tambo
-Version: 0.19.24-1
-Architecture: amd64
-Maintainer: Steve Brown <scbrown@users.noreply.github.com>
-Homepage: https://github.com/scbrown/tambo
-Section: utils
-Priority: optional
-Breaks: caboodle (<< 0.3.5-1~)
-Replaces: caboodle (<< 0.3.5-1~)
-Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2)
-Description: Tambo: install and prove the Quipu tool stack (formerly CABOODLE)
- Repackaged from the checksum-verified v0.19.24 release archive.
- Upstream archive sha256: 74aab9a900851c2c69e520d23e801b4154fc842d3853ca6e587d0bd5d33f2be9
-Filename: pool/stable/tambo/tambo_0.19.24-1_amd64.deb
-Size: 1980776
-MD5sum: f7ac6481eb1b2f58a71cee6bb2e2f0d7
-SHA256: 606c8721b070de12ad87c8858261c2347ac918233831808e2ed9df5a697ae7b9
-
-Package: tambo
 Version: 0.19.25-1
 Architecture: amd64
 Maintainer: Steve Brown <scbrown@users.noreply.github.com>
@@ -449,6 +431,24 @@ Filename: pool/stable/tambo/tambo_0.20.0-1_amd64.deb
 Size: 1978504
 MD5sum: 6185e2e441a5140c0f39c119d9f652b0
 SHA256: ea56ac4925caec0b2740566d5321f15368b9e97f18ad7fff9cc11f9880a60102
+
+Package: tambo
+Version: 0.20.1-1
+Architecture: amd64
+Maintainer: Steve Brown <scbrown@users.noreply.github.com>
+Homepage: https://github.com/scbrown/tambo
+Section: utils
+Priority: optional
+Breaks: caboodle (<< 0.3.5-1~)
+Replaces: caboodle (<< 0.3.5-1~)
+Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2)
+Description: Tambo: install and prove the Quipu tool stack (formerly CABOODLE)
+ Repackaged from the checksum-verified v0.20.1 release archive.
+ Upstream archive sha256: b486021679b523cec15057c21bd7cae38004f1576dc39d3ab8b7be4ffb1423e1
+Filename: pool/stable/tambo/tambo_0.20.1-1_amd64.deb
+Size: 1968452
+MD5sum: 719b96b44fae4e231e69f150ce6a89b0
+SHA256: d0fc10df59dcd4b9b3f609b3c883943b8cbe4822a31a45c114634b87e73bba93
 
 Package: yupana
 Version: 0.19.2-2
