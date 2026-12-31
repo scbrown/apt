@@ -110,6 +110,7 @@ class PrunePool(unittest.TestCase):
             for r in policy["managed"] if r["architecture"] == "amd64"
         }
         required = {
+            ("canary", "seeds", "0.54.0-1", "0.53.0-1"),
             ("canary", "seeds", "0.47.3-1", "0.47.2-1"),
             ("canary", "seeds", "0.47.0-1", "0.44.3-1"),
             ("canary", "seeds", "0.44.3-1", "0.44.2-1"),
@@ -272,6 +273,89 @@ class ManagedRetention(unittest.TestCase):
         self.build("1.10~rc1")
         self.assertIn("incorrect predecessor", self.prune().stderr)
         self.assertTrue(self.old.exists())
+
+
+class ShippedSeedsRetention(unittest.TestCase):
+    """The shipped seeds records, with stand-in packages, through three more releases."""
+    INSTALL, FALLBACK = "0.54.0-1", "0.47.0-1"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name)
+        self.pool = self.root / "pool/canary/seeds"
+        self.pool.mkdir(parents=True)
+        shipped = json.loads((ROOT / "retention.json").read_text())
+        self.records = [r for r in shipped["managed"]
+                        if (r["channel"], r["package"], r["architecture"]) == ("canary", "seeds", "amd64")]
+        self.policy = {"keep": shipped["keep"], "managed": self.records,
+                       "keep_packages": {"canary/seeds": shipped["keep_packages"]["canary/seeds"]},
+                       "protect": {"canary/seeds": shipped["protect"]["canary/seeds"]}}
+        versions = {r[k]["version"] for r in self.records for k in ("installed", "previous")}
+        versions |= {p["version"] for p in self.policy["protect"]["canary/seeds"]}
+        # 0.52.0-1 has no record: it must go, or this test would prove nothing.
+        for version in versions | {"0.52.0-1", "0.53.0-1", self.INSTALL}:
+            self.build(version)
+        self.index()
+        git = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.org"]
+        for args in (["init", "-q"], ["add", "pool", "dists"], ["commit", "-qm", "snapshot"]):
+            subprocess.run(git + args, cwd=self.root, check=True)
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root).decode().strip()
+        # The stand-ins have other bytes than the published packages: only these fields change.
+        for record in self.records:
+            record["commit"] = commit
+            for key in ("installed", "previous"):
+                deb = self.pool / f"seeds_{record[key]['version']}_amd64.deb"
+                record[key]["sha256"] = hashlib.sha256(deb.read_bytes()).hexdigest()
+        for version in ("0.55.0-1", "0.56.0-1", "0.57.0-1"):
+            self.build(version)
+
+    def build(self, version):
+        control = self.root / "build/DEBIAN/control"
+        control.parent.mkdir(parents=True, exist_ok=True)
+        control.write_text(f"Package: seeds\nVersion: {version}\nArchitecture: amd64\n"
+                           "Maintainer: Test <test@example.org>\nDescription: test\n")
+        subprocess.run(["dpkg-deb", "--build", str(self.root / "build"),
+                        str(self.pool / f"seeds_{version}_amd64.deb")], check=True, capture_output=True)
+
+    def index(self):
+        subprocess.run([sys.executable, str(ROOT / "scripts/index_repo.py"),
+                        "--channel", "canary", "--root", str(self.root)], check=True, capture_output=True)
+
+    def prune(self, *options):
+        policy = self.root / "policy.json"
+        policy.write_text(json.dumps(self.policy))
+        return subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root),
+                               "--retention", str(policy), *options], capture_output=True, text=True)
+
+    def listed(self):
+        self.index()
+        packages = (self.root / "dists/canary/main/binary-amd64/Packages").read_text()
+        return {line.split()[1] for line in packages.splitlines() if line.startswith("Version: ")}
+
+    def test_three_new_releases_keep_the_install_and_its_fallback_listed(self):
+        result = self.prune()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        listed = self.listed()
+        self.assertLessEqual({self.INSTALL, self.FALLBACK, "0.57.0-1"}, listed)
+        self.assertNotIn("0.52.0-1", listed)
+        result = self.prune("--verify-index")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_each_version_depends_on_its_own_record(self):
+        for version in (self.INSTALL, self.FALLBACK):
+            self.policy["managed"] = [r for r in self.records if r["installed"]["version"] != version]
+            self.assertEqual(len(self.policy["managed"]), len(self.records) - 1)
+            result = self.prune()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotIn(version, self.listed())
+
+    def test_the_fallback_cannot_be_named_as_the_closest_lower_version(self):
+        record = next(r for r in self.records if r["installed"]["version"] == self.INSTALL)
+        fallback = next(r for r in self.records if r["installed"]["version"] == self.FALLBACK)
+        record["previous"] = fallback["installed"]
+        self.assertIn("incorrect predecessor", self.prune().stderr)
+        self.assertTrue((self.pool / "seeds_0.52.0-1_amd64.deb").exists())
 
 
 if __name__ == "__main__":
